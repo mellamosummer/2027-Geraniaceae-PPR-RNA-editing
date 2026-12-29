@@ -17,6 +17,8 @@ Chloe2P: https://github.com/ian-small/Chloe2P.jl
 
 Chloe2_models: https://github.com/ian-small/Chloe2_models
 
+Chloe annotations are saved as serialized Julia (binary) files. They can be read, visualized and converted to various text formats (e.g. GFF, GAF) using ChloeOutput(https://github.com/ian-small/ChloeOutput.jl).
+
 
 The script assumes the following programs are in the $PATH:
 prefetch and fasterq-dump (from the NCBI SRA Toolkit: https://github.com/ncbi/sra-tools)
@@ -33,6 +35,7 @@ The steps in the pipeline are:
 5. Map RNAseq reads to the organelle references with bbmap
 6. Count mapped nucleotides with pyrimid
 7. Call editing sites based on nucleotide counts
+8. Apply edits to the genome sequences and run Chloe on the edited genomes
 ...
 
 

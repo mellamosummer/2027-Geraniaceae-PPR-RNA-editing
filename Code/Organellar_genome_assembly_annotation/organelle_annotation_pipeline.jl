@@ -150,3 +150,29 @@ for (species, accs) in collect(species2accs)
     push!(summary, (species, cp_unedited, cp_edited, mt_unedited, mt_edited))
 end
 CSV.write("Table 1.tsv", table_1; delim = "\t")
+
+# 8. Apply edits to the input genome sequences and run Chloe on the edited genomes
+
+mtfiles = filter!(x -> endswith(x, ".gfa"), readdir(joinpath(RESULTS_DIR, "mitochondria", "gfas"); join = true))
+for mtfile in mtfiles
+    species = first(split(basename(mtfile), "."))
+    graph = readGFA(mtfile)
+    editfile = joinpath(RESULTS_DIR, "mapping", "edit_sites", "$species.editing.tsv")
+    if isfile(editfile)
+        apply_edits!(graph, editfile; threshold = 0.05)
+    end
+    annotation = Chloe2M.chloeone(graph)
+    serialize(joinpath(RESULTS_DIR, "mitochondria", "annotations", "$species.mt.chloe"), annotation)
+end
+
+cpfiles = filter!(x -> endswith(x, ".gfa"), readdir(joinpath(RESULTS_DIR, "plastids", "gfas"); join = true))
+for cpfile in cpfiles
+    species = first(split(basename(cpfile), "."))
+    graph = readGFA(cpfile)
+    editfile = joinpath(RESULTS_DIR, "mapping", "edit_sites", "$species.editing.tsv")
+    if isfile(editfile)
+        apply_edits!(graph, editfile; threshold = 0.05)
+    end
+    annotation = Chloe2P.chloeone(graph)
+    serialize(joinpath(RESULTS_DIR, "plastids", "annotations", "$species.cp.chloe"), annotation)
+end
