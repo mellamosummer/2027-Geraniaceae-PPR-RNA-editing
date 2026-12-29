@@ -110,7 +110,7 @@ end
 
 # 6. Count mapped nucleotides with fpyrimid
 
-pyrimid = joinpath(@__DIR__, "fpyrimid", "src", "pyrimid.jl")
+pyrimid = joinpath(@__DIR__, "..", "fpyrimid", "src", "pyrimid.jl")
 for (a, target) in collect(rnaseq)
     println(a)
     ref = joinpath(RESULTS_DIR. "mapping", "references", "$target.organelles.fa")
