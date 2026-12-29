@@ -176,3 +176,81 @@ for cpfile in cpfiles
     annotation = Chloe2P.chloeone(graph)
     serialize(joinpath(RESULTS_DIR, "plastids", "annotations", "$species.cp.chloe"), annotation)
 end
+
+# 9. Manual corrections to Chloe annotations
+
+# missing mitochondrial genes from P_citronellum
+nad5_1 = Chloe2M.Feature([Chloe2M.Segment("Pcit_mt278+")], 348, 228, ["nad5_1"], "CDS", 1, 228, 3.1e-45)
+nad5_2ab = Chloe2M.Feature([Chloe2M.Segment("Pcit_mt278+")], 576, 578, ["nad5_2a, nad5_2b"], "intron", 0, 0, 1.2e-9)
+nad5_3579 = Chloe2M.Feature([Chloe2M.Segment("Pcit_mt278+")], 1154, 1764, ["nad5_3", "nad5_5", "nad5_7", "nad5_9"], "CDS", 1, 1764, 6.1e-243)
+nad5 = [nad5_1, nad5_2ab, nad5_3579]
+
+cox2_135 = Chloe2M.Feature([Chloe2M.Segment("Pcit_mt8-")], 1217, 810, ["cox2_1", "cox2_3", "cox2_5"], "CDS", 1, 810, 1.7e-66)
+cox2 = [cox2_135]
+
+pseudogenes = [("A_thaliana" =>"rps14"), ("A_thaliana" => "sdh4"), ("G_flanaganii" => "rps7"), ("G_flanaganii" => "rps13"), ("G_flanaganii" => "rps14"), ("G_flanaganii" => "rps19"),
+ ("G_radlkoferi" => "rps7"), ("G_radlkoferi" => "rps13"), ("G_radlkoferi" => "rps14"), ("G_radlkoferi" => "rps19"), ("G_sutherlandii" => "rps13"), ("G_sutherlandii" => "rps14"),
+  ("G_sutherlandii" => "rps19"), ("M_villosus" => "rps13"), ("M_villosus" => "rps14"), ("M_villosus" => "sdh3"), ("F_sonchifolia" => "rps13"),
+   ("F_sonchifolia" => "rps14"), ("F_sonchifolia" => "rps19"), ("E_cicutarium" => "rps14"), ("E_cicutarium" => "sdh4"), ("E_maritimum" => "rps12"),
+    ("E_maritimum" => "sdh4"), ("E_moschatum" => "rps14"), ("E_moschatum" => "sdh4"), ("G_dissectum" => "rps4"), ("G_dissectum" => "rps19"), ("G_dissectum" => "sdh4"),
+     ("G_maculatum" => "rps4"), ("G_maculatum" => "rps7"), ("G_maculatum" => "rps11"), ("G_maculatum" => "rps12"), ("G_maculatum" => "rps13"),
+      ("G_maculatum" => "sdh3"), ("G_maculatum" => "sdh4"), ("G_molle" => "sdh4"), ("G_pratense" => "sdh4"), ("G_robertianum" => "rpl16"),
+       ("G_robertianum" => "rps2"),("G_robertianum" => "rps4"), ("G_robertianum" => "rps12"), ("G_robertianum" => "rps19"), ("G_robertianum" => "sdh4"),
+      ("G_rotundifolium" => "sdh4")]
+
+chloefiles = filter!(x -> endswith(x, ".mt.chloe"), readdir(joinpath(RESULTS_DIR, "mitochondria", "annotations"), join=true))
+
+for chloe in chloefiles
+    species = first(split(basename(chloe), "."))
+    println(basename(chloe))
+    annotation = deserialize(chloe)
+    if species == "P_citronellum"
+        push!(annotation.annotations, nad5)
+        push!(annotation.annotations, cox2)
+    end
+    todelete = Vector{Vector{Feature}}()
+    for gene in annotation.annotations
+        if (species => Chloe2M.gene(first(gene))) in pseudogenes
+            push!(todelete, gene)
+        end
+    end
+    filter!(x -> x ∉ todelete, annotation.annotations)
+    serialize(joinpath(RESULTS_DIR, "mitochondria", "annotations", "$species.mt.chloe"), annotation)
+end
+
+# missing plastid clpP1 genes from Geranium sp.
+clpP1 = Dict(
+    "G_dissectum" => [Chloe2M.Feature([Chloe2M.Segment("Gdis_cp42+")], 1008, 1002, ["clpP1_1","clpP1_3","clpP1_5"], "CDS", 1, 228, 9.1e-19)],
+    "G_maculatum" => [Chloe2M.Feature([Chloe2M.Segment("Gmac_cp30-")], 83, 1086, ["clpP1_1","clpP1_3","clpP1_5"], "CDS", 1, 228, 9.1e-19)],
+    "G_molle" => [Chloe2M.Feature([Chloe2M.Segment("Gmol_cp69+")], 23760, 876, ["clpP1_1","clpP1_3","clpP1_5"], "CDS", 1, 228, 9.1e-19)],
+    "G_pratense" => [Chloe2M.Feature([Chloe2M.Segment("Gpra_cp27-")], 126, 1074, ["clpP1_1","clpP1_3","clpP1_5"], "CDS", 1, 228, 9.1e-19)],
+    "G_robertianum" => [Chloe2M.Feature([Chloe2M.Segment("Grob_cp9+")], 47234, 849, ["clpP1_1","clpP1_3","clpP1_5"], "CDS", 1, 228, 9.1e-19)],
+    "G_rotundifolium" => [Chloe2M.Feature([Chloe2M.Segment("Grot_cp28+")], 972, 1008, ["clpP1_1","clpP1_3","clpP1_5"], "CDS", 1, 228, 9.1e-19)])
+
+rps16 = Dict(
+    "G_molle" => [Chloe2M.Feature([Chloe2M.Segment("Gmol_cp24-")], 755, 273, ["rps16_1","rps16_3"], "CDS", 1, 228, 9.1e-9)])
+
+pseudogenes = [("E_maritimum" => "infA"), ("G_molle" => "infA"), ("G_molle" => "rps19"), ("E_cicutarium" => "ycf1"), ("E_maritimum" => "ycf1"), ("E_moschatum" => "ycf1"), ("F_sonchifolia" => "ycf1"),
+    ("E_cicutarium" => "ycf2"), ("E_moschatum" => "ycf2"), ("G_maculatum" => "ycf2"), ("G_pratense" => "ycf2"), ("G_robertianum" => "ycf2")]
+
+chloefiles = filter!(x -> endswith(x, ".cp.chloe"), readdir(joinpath(RESULTS_DIR, "plastids", "annotations", join=true)))
+
+for chloe in chloefiles
+    species = first(split(basename(chloe), "."))
+    println(basename(chloe))
+    annotation = deserialize(chloe)
+    if haskey(clpP1, species)
+        push!(annotation.annotations, clpP1[species])
+    end
+    if haskey(rps16, species)
+        push!(annotation.annotations, rps16[species])
+    end
+    todelete = Vector{Vector{Feature}}()
+    for gene in annotation.annotations
+        if (species => Chloe2P.gene(first(gene))) in pseudogenes
+            push!(todelete, gene)
+        end
+    end
+    filter!(x -> x ∉ todelete, annotation.annotations)
+    serialize(joinpath(RESULTS_DIR, "plastids", "annotations", "$species.cp.chloe"), annotation)
+end

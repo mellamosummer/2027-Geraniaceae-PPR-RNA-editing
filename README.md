@@ -36,6 +36,7 @@ The steps in the pipeline are:
 6. Count mapped nucleotides with pyrimid
 7. Call editing sites based on nucleotide counts
 8. Apply edits to the genome sequences and run Chloe on the edited genomes
+9. Apply manual corrections to Chloe annotations
 ...
 
 
