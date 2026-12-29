@@ -4,17 +4,25 @@ Scripts, data, and results for Geraniaceae genome analysis.
 Organelle Genome analysis
 
 The main script is Code/Organellar_genome_assembly_annotation/organelle_annotation_pipeline.jl
-It requires Julia, and the registered Julia packages BioSequences, FASTX, Serialization, CSV, DataFrames...
+It requires Julia, and the registered Julia packages BioSequences, FASTX, Serialization, CSV, DataFrames, HypothesisTests, MultipleTesting
+
 It also requires the following unregistered packages to be installed from GitHub:
 ChloeInput: https://github.com/ian-small/ChloeInput.jl
+
 Chloe2M: https://github.com/ian-small/Chloe2M.jl
+
 Chloe2M_models: https://github.com/ian-small/Chloe2M_models
+
 Chloe2P: https://github.com/ian-small/Chloe2P.jl
+
 Chloe2_models: https://github.com/ian-small/Chloe2_models
+
 
 The script assumes the following programs are in the $PATH:
 prefetch and fasterq-dump (from the NCBI SRA Toolkit: https://github.com/ncbi/sra-tools)
+
 bbduk, bbmerge and bbmap from the BBMap package (https://bbmap.org); the global variable BBMAP_DIR in organelle_annotation_pipeline.jl must be set to the directory containing the bbmap script files and the bbmap resources directory.
+
 samtools (https://github.com/samtools)
 
 The steps in the pipeline are:
@@ -23,7 +31,8 @@ The steps in the pipeline are:
 3. Prepare the reference sequences for mapping (generate an assembly graph and linear sequence paths covering the entire genome using ChloeInput)
 4. Combine the organelle reference sequences for each species in a single file
 5. Map RNAseq reads to the organelle references with bbmap
-6. Count mapped nucleotides with fpyrimid
+6. Count mapped nucleotides with pyrimid
+7. Call editing sites based on nucleotide counts
 ...
 
 

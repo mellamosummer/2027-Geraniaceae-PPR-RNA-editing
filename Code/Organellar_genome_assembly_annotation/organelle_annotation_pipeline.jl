@@ -116,3 +116,37 @@ for (a, target) in collect(rnaseq)
     run(`julia -t 16 pyrimid.jl -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.merged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.merged.bam"))`)
     run(`julia -t 16 pyrimid.jl -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.unmerged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.unmerged.bam"))`)
 end
+
+# 7. Call edited sites
+
+include("editingcalls.jl")
+
+species2accs = Dict{String, Vector{String}}()
+for (accession, species) in collect(rnaseq)
+    accs = get(rnaseq,species,String[])
+    push!(accs, accession)
+    species2accs[species] = accs
+end
+
+table_1 = DataFrame(species=String[],cp_unedited=Int[],cp_edited=Int[],mt_unedited=Int[],mt_edited=Int[])
+for (species, accs) in collect(species2accs)
+    println(species)
+    pooledcounts = poolcounts(accs)
+    mtref = joinpath(RESULTS_DIR,"mitochondria","gfas","$species.mt.chloe.gfa")
+    mtgfa = readGFA(mtref)
+    cpref = joinpath(RESULTS_DIR,"plastids","gfas","$species.cp.chloe.gfa")
+    cpgfa = readGFA(cpref)
+    reflens = merge(mtgfa.lengths. cpgfa.lengths)
+    mappedcounts = map_counts_to_segments(pooledcounts, reflens)
+    df = counts2df(mappedcounts, merge(mtgfa.seqs, cpgfa.seqs))
+    edits = statsfilter(df)
+    CSV.write(joinpath(RESULTS_DIR, "mapping", "edit_sites", "$species.editing.tsv"), edits; delim = "\t")
+    cp = filter(x -> x.organelle == "cp", edits)
+    cp_edited = nrow(filter(x -> x.binomial_edited < 0.05, cp))
+    cp_unedited = nrow(filter(x -> x.binomial_unedited < 0.05, cp))
+    mt = filter(x -> x.organelle == "mt", edits)
+    mt_edited = nrow(filter(x -> x.binomial_edited < 0.05, mt))
+    mt_unedited = nrow(filter(x -> x.binomial_unedited < 0.05, mt))
+    push!(summary, (species, cp_unedited, cp_edited, mt_unedited, mt_edited))
+end
+CSV.write("Table 1.tsv", table_1; delim = "\t")
