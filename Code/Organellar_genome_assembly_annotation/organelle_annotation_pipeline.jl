@@ -1,0 +1,119 @@
+using ChloeInput, Chloe2M, Chloe2P, ChloeOutput, BioSequences, FASTX, Serialization, CSV, DataFrames
+
+# location of data, incuding raw read data
+
+const DATA_DIR = normpath(joinpath(@__DIR__, "..", "..", "Data"))
+const RNASEQ_DIR = joinpath(DATA_DIR, "RNAseq")
+
+# location of bbmap scripts and adaptor references; THIS WILL NEED TO BE CHANGED ON MOST SYSTEMS!
+
+const BBMAP_DIR = joinpath(@__DIR__, "Applications", "bbmap")
+
+#location to save results
+
+const RESULTS_DIR = normpath(joinpath(@__DIR__, "..", "..", "Results", "Organellar_genome_assembly_annotation"))
+
+
+rnaseq = Dict("SRR32654232" => "G_maculatum", "SRR32654233" => "G_maculatum", "SRR32654234" => "G_maculatum", "SRR32654235" => "G_maculatum",
+    "ERR13389734" => "G_molle", "ERR15951531" => "G_dissectum", "ERR14895959" => "G_pratense", "ERR18006339" => "G_robertianum",
+    "ERR13493917" => "G_rotundifolium", "ERR17854931" => "E_cicutarium", "ERR18094454" => "E_moschatum", "SRR1862850" => "P_citronellum",
+    "SRR1863580" => "F_sonchifolia", "SRR1864506" => "M_villosus", "SRR16179815" => "A_thaliana", "SRR37085697" => "G_radlkoferi",
+     "SRR37085700" => "G_radlkoferi", "SRR37085691" => "G_flanaganii", "SRR37085693" => "G_sutherlandii", "SRR37085694" => "G_sutherlandii",
+     "SRR37085695" => "G_sutherlandii", "SRR37085698" => "G_radlkoferi", "SRR37085699" => "G_flanaganii")
+
+# 1. Download RNAseq reads
+
+for accession in keys(rnaseq)
+    run(`prefetch -O $RNASEQ_DIR $accession`)
+    run(`fasterq-dump $(joinpath(RNASEQ_DIR, accession))`)
+    mv("$accession_1.fastq", "..")
+    mv("$accession_2.fastq", "..")
+    rm(joinpath(RNASEQ_DIR, accession); recursive=true)
+end
+
+# 2. Trim and merge RNAseq reads
+
+infiles = filter!(x -> occursin("fastq", x), readdir(RNASEQ_DIR))
+accessions = unique(first.(split.(infiles, "_")))
+
+for a in accessions
+    ins = filter(x -> startswith(x, a), infiles)
+    @assert length(ins) == 2
+    if ~isfile(joinpath(RNASEQ_DIR, "$a.trimmed.fq.gz"))
+        run(`$(joinpath(BBMAP_DIR, "bbduk.sh")) in1=$(ins[1]) in2=$(ins[2]) out=$(joinpath(RNASEQ_DIR, "$a.trimmed.fq.gz")) ref=$(joinpath(BBMAP_DIR, "resources", "adapters.fa"))
+            ktrim=r k=23 mink=11 hdist=1 ftm=5 tpe tbo`)
+    end
+    if ~isfile(joinpath(RNASEQ_DIR, "$a.merged.fq.gz"))
+        run(`$(joinpath(BBMAP_DIR, "bbmerge.sh")) in=$(joinpath(RNASEQ_DIR, "$a.trimmed.fq.gz")) out=$(joinpath(RNASEQ_DIR, "$a.merged.fq.gz")) outu=$(joinpath(RNASEQ_DIR, "$a.unmerged.fq.gz"))`)
+    end
+end
+
+# 3. Prepare the reference sequences for mapping
+
+mtfiles = filter!(x -> any(endswith.(x, [".fasta",".gfa"])), readdir(joinpath(DATA_DIR, "mitochondrial_genomes"); join = true))
+
+for mtfile in mtfiles
+    species = first(split(basename(mtfile), "."))
+    println(species)
+    graph = prepare_graph(mtfile; k = 301, circular = true, prefix = join([species[1],species[3:5],"_mt"],""))
+    write_graph(joinpath(RESULTS_DIR, "mitochondria", "gfas", "$species.mt.chloe.gfa"), graph)
+    spss = generate_paths(graph, 500; both_strands = false)
+    FASTAWriter(open(joinpath(RESULTS_DIR, "mapping", "references", "$species.mt.unrolled.fa"), "w")) do outfa
+        for path in spss
+            seq = pathsequence(path, graph.seqs)
+            write(outfa, FASTARecord(string(path), seq))
+        end
+    end
+end
+
+cpfiles = filter!(x -> any(endswith.(x, [".fasta",".gfa"])), readdir(joinpath(DATA_DIR, "plastid_genomes"); join = true))
+
+for cpfile in cpfiles
+    species = first(split(basename(cpfile), "."))
+    graph = prepare_graph(cpfile; k = 301, circular = true, prefix = join([species[1],species[3:5],"_cp"],""))
+    write_graph(joinpath(RESULTS_DIR, "plastids", "gfas", "$species.cp.chloe.gfa"), graph)
+    spss = generate_paths(graph, 500; both_strands = false)
+    FASTAWriter(open(joinpath(RESULTS_DIR, "mapping", "references", "$species.cp.unrolled.fa"), "w")) do outfa
+        for path in spss
+            seq = pathsequence(path, graph.seqs)
+            write(outfa, FASTARecord(string(path), seq))
+        end
+    end
+end
+
+# 4. Combine the organelle references in a single file
+
+unrolled = filter!(x -> occursin("unrolled.fa", x), readdir(joinpath(RESULTS_DIR, "mapping", "references"), join = true))
+mt = filter(x -> occursin(".mt.", x), unrolled)
+cp = filter(x -> occursin(".cp.", x), unrolled)
+
+for (m, c) in zip(mt, cp)
+    sp = first(split(basename(m), "."))
+    run(pipeline(`cat $m $c`, stdout="$(joinpath(RESULTS_DIR, "mapping", "references", "$sp.organelles.fa"))"))
+    rm(m)
+    rm(c)
+end
+
+# 5. Map RNAseq reads with bbmap
+
+for (a, target) in collect(rnaseq)
+    ref = joinpath("mapping", "references", "$target.organelles.fa")
+    if ~isfile(joinpath("mapping", "bams", "$a.merged.bam"))
+        run(`$(joinpath(BBMAP_DIR, "bbmap.sh")) in=$(joinpath(RNASEQ_DIR, "$a.merged.fq.gz")) ref=$ref mappedonly=true ambiguous=random
+            out=$(joinpath(RESULTS_DIR, "mapping", "bams", "$a.merged.bam"))`)
+    end
+    if ~isfile(joinpath("mapping", "references", "$a.unmerged.bam"))
+        run(`$(joinpath(BBMAP_DIR, "bbmap.sh")) in=$(joinpath(RNASEQ_DIR, "$a.unmerged.fq.gz")) ref=$ref interleaved=t mappedonly=true ambiguous=random
+            out=$(joinpath(RESULTS_DIR, "mapping", "bams", "$a.unmerged.bam"))`)
+    end
+end
+
+# 6. Count mapped nucleotides with fpyrimid
+
+pyrimid = joinpath(@__DIR__, "fpyrimid", "src", "pyrimid.jl")
+for (a, target) in collect(rnaseq)
+    println(a)
+    ref = joinpath(RESULTS_DIR. "mapping", "references", "$target.organelles.fa")
+    run(`julia -t 16 $pyrimid -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.merged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.merged.bam"))`)
+    run(`julia -t 16 $pyrimid -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.unmerged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.unmerged.bam"))`)
+end
