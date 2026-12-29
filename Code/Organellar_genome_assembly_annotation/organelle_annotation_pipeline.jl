@@ -128,7 +128,6 @@ for (accession, species) in collect(rnaseq)
     species2accs[species] = accs
 end
 
-table_1 = DataFrame(species=String[],cp_unedited=Int[],cp_edited=Int[],mt_unedited=Int[],mt_edited=Int[])
 for (species, accs) in collect(species2accs)
     println(species)
     pooledcounts = poolcounts(accs)
@@ -141,15 +140,7 @@ for (species, accs) in collect(species2accs)
     df = counts2df(mappedcounts, merge(mtgfa.seqs, cpgfa.seqs))
     edits = statsfilter(df)
     CSV.write(joinpath(RESULTS_DIR, "mapping", "edit_sites", "$species.editing.tsv"), edits; delim = "\t")
-    cp = filter(x -> x.organelle == "cp", edits)
-    cp_edited = nrow(filter(x -> x.binomial_edited < 0.05, cp))
-    cp_unedited = nrow(filter(x -> x.binomial_unedited < 0.05, cp))
-    mt = filter(x -> x.organelle == "mt", edits)
-    mt_edited = nrow(filter(x -> x.binomial_edited < 0.05, mt))
-    mt_unedited = nrow(filter(x -> x.binomial_unedited < 0.05, mt))
-    push!(summary, (species, cp_unedited, cp_edited, mt_unedited, mt_edited))
 end
-CSV.write("Table 1.tsv", table_1; delim = "\t")
 
 # 8. Apply edits to the input genome sequences and run Chloe on the edited genomes
 
@@ -188,7 +179,7 @@ nad5 = [nad5_1, nad5_2ab, nad5_3579]
 cox2_135 = Chloe2M.Feature([Chloe2M.Segment("Pcit_mt8-")], 1217, 810, ["cox2_1", "cox2_3", "cox2_5"], "CDS", 1, 810, 1.7e-66)
 cox2 = [cox2_135]
 
-pseudogenes = [("A_thaliana" =>"rps14"), ("A_thaliana" => "sdh4"), ("G_flanaganii" => "rps7"), ("G_flanaganii" => "rps13"), ("G_flanaganii" => "rps14"), ("G_flanaganii" => "rps19"),
+mt_pseudogenes = [("A_thaliana" =>"rps14"), ("A_thaliana" => "sdh4"), ("G_flanaganii" => "rps7"), ("G_flanaganii" => "rps13"), ("G_flanaganii" => "rps14"), ("G_flanaganii" => "rps19"),
  ("G_radlkoferi" => "rps7"), ("G_radlkoferi" => "rps13"), ("G_radlkoferi" => "rps14"), ("G_radlkoferi" => "rps19"), ("G_sutherlandii" => "rps13"), ("G_sutherlandii" => "rps14"),
   ("G_sutherlandii" => "rps19"), ("M_villosus" => "rps13"), ("M_villosus" => "rps14"), ("M_villosus" => "sdh3"), ("F_sonchifolia" => "rps13"),
    ("F_sonchifolia" => "rps14"), ("F_sonchifolia" => "rps19"), ("E_cicutarium" => "rps14"), ("E_cicutarium" => "sdh4"), ("E_maritimum" => "rps12"),
@@ -210,7 +201,7 @@ for chloe in chloefiles
     end
     todelete = Vector{Vector{Feature}}()
     for gene in annotation.annotations
-        if (species => Chloe2M.gene(first(gene))) in pseudogenes
+        if (species => Chloe2M.gene(first(gene))) in mt_pseudogenes
             push!(todelete, gene)
         end
     end
@@ -230,7 +221,7 @@ clpP1 = Dict(
 rps16 = Dict(
     "G_molle" => [Chloe2M.Feature([Chloe2M.Segment("Gmol_cp24-")], 755, 273, ["rps16_1","rps16_3"], "CDS", 1, 228, 9.1e-9)])
 
-pseudogenes = [("E_maritimum" => "infA"), ("G_molle" => "infA"), ("G_molle" => "rps19"), ("E_cicutarium" => "ycf1"), ("E_maritimum" => "ycf1"), ("E_moschatum" => "ycf1"), ("F_sonchifolia" => "ycf1"),
+cp_pseudogenes = [("E_maritimum" => "infA"), ("G_molle" => "infA"), ("G_molle" => "rps19"), ("E_cicutarium" => "ycf1"), ("E_maritimum" => "ycf1"), ("E_moschatum" => "ycf1"), ("F_sonchifolia" => "ycf1"),
     ("E_cicutarium" => "ycf2"), ("E_moschatum" => "ycf2"), ("G_maculatum" => "ycf2"), ("G_pratense" => "ycf2"), ("G_robertianum" => "ycf2")]
 
 chloefiles = filter!(x -> endswith(x, ".cp.chloe"), readdir(joinpath(RESULTS_DIR, "plastids", "annotations", join=true)))
@@ -247,10 +238,32 @@ for chloe in chloefiles
     end
     todelete = Vector{Vector{Feature}}()
     for gene in annotation.annotations
-        if (species => Chloe2P.gene(first(gene))) in pseudogenes
+        if (species => Chloe2P.gene(first(gene))) in cp_pseudogenes
             push!(todelete, gene)
         end
     end
     filter!(x -> x ∉ todelete, annotation.annotations)
     serialize(joinpath(RESULTS_DIR, "plastids", "annotations", "$species.cp.chloe"), annotation)
 end
+
+# Tables and Figures
+
+species_order = ["A_thaliana", "G_radlkoferi", "G_flanaganii", "G_sutherlandii", "M_villosus", "F_sonchifolia", "E_moschatum", "E_maritimum", "E_cicutarium", "G_robertianum",
+                    "G_molle", "G_dissectum", "G_rotundifolium", "G_pratense", "G_maculatum", "P_citronellum"]
+
+using CairoMakie
+
+custom_theme = Theme(
+    Axis = (
+        xgridvisible = false, ygridvisible = false, leftspinecolor = :white, rightspinecolor = :white, topspinecolor = :white, bottomspinecolor = :white,
+        xticklabelrotation = π/2, xticklabelalign = (:right, :center), xticksvisible = false, yticksvisible = false, yticklabelalign = (:right, :center),
+        xticklabelfont = :italic, yticklabelfont = :italic, yreversed = true
+    )
+)
+
+include("Table_editing_summary.jl")
+table_editing_summary()
+
+include("Figure_genes_and_introns.jl")
+figure_genes_and_introns2()
+
