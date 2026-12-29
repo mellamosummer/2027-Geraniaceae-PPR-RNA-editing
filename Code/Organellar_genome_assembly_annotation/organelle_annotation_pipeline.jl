@@ -110,10 +110,9 @@ end
 
 # 6. Count mapped nucleotides with fpyrimid
 
-pyrimid = joinpath(@__DIR__, "..", "fpyrimid", "src", "pyrimid.jl")
 for (a, target) in collect(rnaseq)
     println(a)
     ref = joinpath(RESULTS_DIR. "mapping", "references", "$target.organelles.fa")
-    run(`julia -t 16 $pyrimid -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.merged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.merged.bam"))`)
-    run(`julia -t 16 $pyrimid -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.unmerged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.unmerged.bam"))`)
+    run(`julia -t 16 pyrimid.jl -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.merged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.merged.bam"))`)
+    run(`julia -t 16 pyrimid.jl -o $(joinpath(RESULTS_DIR, "mapping", "counts", "$a.unmerged.counts")) $ref $(joinpath(RESULTS_DIR, "mapping", "bams", "$a.unmerged.bam"))`)
 end
