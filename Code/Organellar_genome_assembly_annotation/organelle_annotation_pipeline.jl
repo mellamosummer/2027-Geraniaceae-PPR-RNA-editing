@@ -1,4 +1,4 @@
-using ChloeInput, Chloe2M, Chloe2P, ChloeOutput, BioSequences, FASTX, Serialization, CSV, DataFrames
+using ChloeInput, Chloe2M, Chloe2P, ChloeOutput, BioSequences, FASTX, Serialization, CSV, DataFrames, Statistics
 
 # location of data, incuding raw read data
 
@@ -306,6 +306,11 @@ species_rank = Dict(k => i for (i, k) in enumerate(species_order))
 
 using CairoMakie
 
+const inch = 96.0
+const pt = 4 / 3           # 1 pt in CSS px (96 / 72)
+const cm = inch / 2.54
+const mm = inch / 25.4     # ~3.7795 CSS px per mm
+
 custom_theme = Theme(
     Axis = (
         xgridvisible = false, ygridvisible = false, leftspinecolor = :white, rightspinecolor = :white, topspinecolor = :white, bottomspinecolor = :white,
@@ -314,9 +319,10 @@ custom_theme = Theme(
     )
 )
 
-include("Table_editing_summary.jl")
+include("Tables.jl")
 table_editing_summary()
 
-include("Figure_genes_and_introns.jl")
+include("Figures.jl")
 figure_genes_and_introns2()
+figure_orthosites("mt")
 

@@ -135,32 +135,92 @@ function figure_genes_and_introns2()
     cp_intron_names = [systematic_names[n] for n in cp_introns_pa.intron]
 
     with_theme(custom_theme) do
-        fig = Figure(size = (850, 800))
-        axL = Axis(fig[1:3, 1], xticks = (1:16, names(select(cp_genes_pa, species_order))), yticks = (1:nrow(cp_genes_pa), cp_genes_pa.gene), yticklabelsize = 9)
+        fig = Figure(size = (170mm, 200mm))
+        axL = Axis(fig[1:3, 1], xticks = (1:16, names(select(cp_genes_pa, species_order))), yticks = (1:nrow(cp_genes_pa), cp_genes_pa.gene), yticklabelsize = 6pt)
         heatmap!(axL, Matrix(Int.(select(cp_genes_pa, species_order)))';
             colormap = [:white, :green],
             colorrange = (0, 1),
         )
-        axTR = Axis(fig[1, 2], yticks = (1:nrow(mt_genes_pa), mt_genes_pa.gene), yticklabelsize = 9)
+        axTR = Axis(fig[1, 2], yticks = (1:nrow(mt_genes_pa), mt_genes_pa.gene), yticklabelsize = 6pt)
         heatmap!(axTR, Matrix(Int.(select(mt_genes_pa, species_order)))';
             colormap = [:white, :firebrick],
             colorrange = (0, 1),
         )
         hidexdecorations!(axTR)
         rowsize!(fig.layout, 1, Auto(1.75))
-        axMR = Axis(fig[2, 2], yticks = (1:nrow(cp_introns_pa), cp_intron_names), yticklabelsize = 9)
+        axMR = Axis(fig[2, 2], yticks = (1:nrow(cp_introns_pa), cp_intron_names), yticklabelsize = 6pt)
         heatmap!(axMR, Matrix(Int.(select(cp_introns_pa, species_order)))';
             colormap = [:white, :palegreen4],
             colorrange = (0, 1),
         )
         hidexdecorations!(axMR)
         rowsize!(fig.layout, 2, Auto(1))
-        axBR = Axis(fig[3, 2], xticks = (1:16, names(select(mt_introns_pa, species_order))), yticks = (1:nrow(mt_introns_pa), mt_intron_names), yticklabelsize = 9)
+        axBR = Axis(fig[3, 2], xticks = (1:16, names(select(mt_introns_pa, species_order))), yticks = (1:nrow(mt_introns_pa), mt_intron_names), yticklabelsize = 6pt)
         heatmap!(axBR, Matrix(Int.(select(mt_introns_pa, species_order)))';
             colormap = [:white, :coral3],
             colorrange = (0, 1),
         )
         rowsize!(fig.layout, 3, Auto(1.1))
         save(joinpath(RESULTS_DIR, "figures", "Figure_gene_and_introns2.svg"), fig)
+    end
+end
+
+# Maps (x_data, y_data) in an Axis directly to fig.scene pixel coordinates
+function exact_fig_point(ax, x_data, y_data)
+    return lift(ax.scene.viewport, ax.finallimits) do vp, lims
+        nx = (x_data - lims.origin[1]) / lims.widths[1]
+        ny = (y_data - lims.origin[2]) / lims.widths[2]
+
+        if ax.xreversed[]
+            nx = 1.0 - nx
+        end
+        if ax.yreversed[]
+            ny = 1.0 - ny
+        end
+
+        px = vp.origin[1] + nx * vp.widths[1]
+        py = vp.origin[2] + ny * vp.widths[2]
+        return Point2f(px, py)
+    end
+end
+
+function draw_vline(fig, ax, padding, top, bottom)
+    top = exact_fig_point(ax, 0.5, top)
+    bottom = exact_fig_point(ax, 0.5, bottom)
+    pts = lift(top, bottom) do a, b
+        [a - Point2f(padding, 0), b - Point2f(padding, 0)]
+    end
+    lines!(fig.scene, pts, color = :grey, linewidth = 1.0)
+end
+
+function parse_siteid(id::AbstractString)
+    m = match(r"^([A-Za-z0-9]+)eU([0-9]+([A-Z\*])([A-Z\*]))$", id)
+    if isnothing(m); println(id); end
+    gene, position, unedited, edited = m.captures
+end
+
+function figure_orthosites(organelle::String)
+    orthositedf = CSV.File(joinpath(RESULTS_DIR, "mapping", "edit_sites", "$organelle.orthosites.tsv")) |> DataFrame
+    genes = first.(parse_siteid.(orthositedf.siteid))
+    generanges = UnitRange{Int}[]
+    for g in unique(genes)
+        push!(generanges, searchsorted(genes, g))
+    end
+    with_theme(custom_theme) do
+        fig = Figure(size = (80mm, 226mm))
+        ax = Axis(fig[1, 1],
+            xticks = (1:16, names(select(orthositedf, species_order))),
+            xticklabelsize = 9pt,
+            yticks = (median.(generanges), unique(genes)),
+            yticklabelsize = 6pt,
+        )
+        heatmap!(ax, Matrix(select(orthositedf, species_order))';
+            colormap = :bam
+        )
+        for r in generanges
+            draw_vline(fig, ax, 2, r.start, r.stop)
+            #text!(ax, 0, 5; text = g, align = (:right, :center), fontsize = 10, font = :bold, color = :black)
+        end
+        save(joinpath(RESULTS_DIR, "figures", "figure_$organelle" * "_orthosites.svg"), fig)
     end
 end

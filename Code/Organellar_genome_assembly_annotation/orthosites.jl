@@ -167,8 +167,8 @@ const T_IN_GENOME = Int8(-3)
 const SIGNIFICANT_UNEDITED = Int8(-2)
 const NOT_SIGNIFICANT_UNEDITED = Int8(-1)
 const NO_READS = Int8(0)
-const NOT_SIGNIFICANT_EDITED = Int8(1)
-const SIGNIFICANT_EDITED = Int8(3)
+const NOT_SIGNIFICANT_EDITED = Int8(2)
+const SIGNIFICANT_EDITED = Int8(4)
 
 function unedited_references(organelle_dir::String)
     unedited = Dict{String, GFA}()
@@ -274,6 +274,6 @@ function write_orthosites(organelle_dir::String, labelled_sites::Dict{String, Da
             end
         end
     end
-    CSV.write(joinpath(RESULTS_DIR, "mapping", "edit_sites", "$organelle.orthosites.tsv"), orthositedf)
+    CSV.write(joinpath(RESULTS_DIR, "mapping", "edit_sites", "$organelle.orthosites.tsv"), orthositedf; delim = "\t")
     orthositedf
 end
