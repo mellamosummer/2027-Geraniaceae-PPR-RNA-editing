@@ -246,10 +246,63 @@ for chloe in chloefiles
     serialize(joinpath(RESULTS_DIR, "plastids", "annotations", "$species.cp.chloe"), annotation)
 end
 
+# 10. Extract features
+
+function seqname(species::AbstractString, segment::Vector{Segment}, genename::AbstractString, idx::Int)
+    species * "_" * join(segment, ",") * "_" * genename * "_" * string(idx)
+end
+
+function seqname(species::AbstractString, segment::AbstractString, genename::AbstractString, idx::Int)
+    species * "_" * segment * "_" * genename * "_" * string(idx)
+end
+
+function parse_id(id::AbstractString)
+    m = match(r"^([A-Z]_[a-z]+)_(.+)_([A-Za-z0-9-]+)_([0-9]+)$", id)
+    species, segment, genename, copy = m.captures
+end
+
+function extract_features(organelle_dir::String)
+    chloefiles = filter!(x -> endswith(x, ".chloe"), readdir(joinpath(organelle_dir, "annotations"), join=true))
+    for chloe in chloefiles
+        species = first(split(basename(chloe), "."))
+        annotation = deserialize(chloe)
+        seqs = annotation.gfa.seqs   # Dict{Segment, LongDNA{4}} for this genome
+        for (i, g) in enumerate(annotation.annotations)
+            if first(g).type == "CDS"
+                mrna = Chloe2M.splice(g, seqs)
+                genename = Chloe2M.gene(g)
+                name = seqname(species, first(g).path, genename, i)
+                FASTAWriter(open(joinpath(organelle_dir, "cdnas", "$genename.fa"), "a")) do outfa
+                    write(outfa, FASTARecord(name, mrna))
+                end
+            end
+        end
+    end
+    cdnas = filter!(x -> endswith(x, ".fa"), readdir(joinpath(organelle_dir, "cdnas"); join = true))
+    for cdsfile in cdnas
+        run(pipeline(`ginsi --thread 8 $cdsfile`, stdout = replace(cdsfile, ".fa" => ".ali")))
+    end
+end
+
+extract_features(joinpath(RESULTS_DIR, "mitochondria"))
+extract_features(joinpath(RESULTS_DIR, "plastids"))
+
+# 11. Identify orthologous editing sites
+
+include("orthosites.jl")
+
+labelled_mt_sites = label_sites(joinpath(RESULTS_DIR, "mitochondria"))
+write_orthosites(joinpath(RESULTS_DIR, "mitochondria"), labelled_mt_sites)
+
+labelled_cp_sites = label_sites(joinpath(RESULTS_DIR, "plastids"))
+write_orthosites(joinpath(RESULTS_DIR, "plastids"), labelled_cp_sites)
+
+
 # Tables and Figures
 
 species_order = ["A_thaliana", "G_radlkoferi", "G_flanaganii", "G_sutherlandii", "M_villosus", "F_sonchifolia", "E_moschatum", "E_maritimum", "E_cicutarium", "G_robertianum",
                     "G_molle", "G_dissectum", "G_rotundifolium", "G_pratense", "G_maculatum", "P_citronellum"]
+species_rank = Dict(k => i for (i, k) in enumerate(species_order))
 
 using CairoMakie
 
