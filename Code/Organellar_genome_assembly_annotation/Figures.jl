@@ -199,8 +199,25 @@ function parse_siteid(id::AbstractString)
     gene, position, unedited, edited = m.captures
 end
 
-function figure_orthosites(organelle::String)
-    orthositedf = CSV.File(joinpath(RESULTS_DIR, "mapping", "edit_sites", "$organelle.orthosites.tsv")) |> DataFrame
+function figure_cp_orthosites()
+    orthositedf = CSV.File(joinpath(RESULTS_DIR, "mapping", "edit_sites", "cp.orthosites.tsv")) |> DataFrame
+    with_theme(custom_theme) do
+        fig = Figure(size = (80mm, 160mm))
+        ax = Axis(fig[1, 1],
+            xticks = (1:16, names(select(orthositedf, species_order))),
+            xticklabelsize = 9pt,
+            yticks = (1:nrow(orthositedf), orthositedf.siteid),
+            yticklabelsize = 6pt,
+        )
+        heatmap!(ax, Matrix(select(orthositedf, species_order))';
+            colormap = :bam
+        )
+        save(joinpath(RESULTS_DIR, "figures", "figure_cp_orthosites.svg"), fig)
+    end
+end
+
+function figure_mt_orthosites()
+    orthositedf = CSV.File(joinpath(RESULTS_DIR, "mapping", "edit_sites", "mt.orthosites.tsv")) |> DataFrame
     genes = first.(parse_siteid.(orthositedf.siteid))
     generanges = UnitRange{Int}[]
     for g in unique(genes)
@@ -221,6 +238,6 @@ function figure_orthosites(organelle::String)
             draw_vline(fig, ax, 2, r.start, r.stop)
             #text!(ax, 0, 5; text = g, align = (:right, :center), fontsize = 10, font = :bold, color = :black)
         end
-        save(joinpath(RESULTS_DIR, "figures", "figure_$organelle" * "_orthosites.svg"), fig)
+        save(joinpath(RESULTS_DIR, "figures", "figure_mt_orthosites.svg"), fig)
     end
 end
