@@ -7,7 +7,7 @@ const RNASEQ_DIR = joinpath(DATA_DIR, "RNAseq")
 
 # location of bbmap scripts and adaptor references; THIS WILL NEED TO BE CHANGED ON MOST SYSTEMS!
 
-const BBMAP_DIR = joinpath(@__DIR__, "Applications", "bbmap")
+const BBMAP_DIR = joinpath("/", "Applications", "bbmap")
 
 #location to save results
 
@@ -224,7 +224,7 @@ rps16 = Dict(
 cp_pseudogenes = [("E_maritimum" => "infA"), ("G_molle" => "infA"), ("G_molle" => "rps19"), ("E_cicutarium" => "ycf1"), ("E_maritimum" => "ycf1"), ("E_moschatum" => "ycf1"), ("F_sonchifolia" => "ycf1"),
     ("E_cicutarium" => "ycf2"), ("E_moschatum" => "ycf2"), ("G_maculatum" => "ycf2"), ("G_pratense" => "ycf2"), ("G_robertianum" => "ycf2")]
 
-chloefiles = filter!(x -> endswith(x, ".cp.chloe"), readdir(joinpath(RESULTS_DIR, "plastids", "annotations", join=true)))
+chloefiles = filter!(x -> endswith(x, ".cp.chloe"), readdir(joinpath(RESULTS_DIR, "plastids", "annotations"), join=true))
 
 for chloe in chloefiles
     species = first(split(basename(chloe), "."))
