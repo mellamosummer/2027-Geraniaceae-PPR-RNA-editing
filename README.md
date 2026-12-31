@@ -1,7 +1,7 @@
 # 2027-Geraniaceae-PPR-RNA-editing
 Scripts, data, and results for Geraniaceae genome analysis.
 
-Organelle Genome analysis
+## Organelle Genome analysis
 
 The main script is Code/Organellar_genome_assembly_annotation/organelle_annotation_pipeline.jl
 It requires Julia, and the registered Julia packages BioSequences, FASTX, Serialization, CSV, DataFrames, HypothesisTests, MultipleTesting
@@ -43,3 +43,18 @@ The steps in the pipeline are:
 ...
 
 
+## PPR analysis
+
+The main script is Code/Nuclear_Genome_Assembly_Annotation/PPR_annotation_pipeline.jl
+It requires Julia, and the registered Julia packages BioSequences, FASTX, Serialization, CSV, DataFrames
+
+The script assumes the following programs are in the $PATH:
+prefetch and fasterq-dump (from the NCBI SRA Toolkit: https://github.com/ncbi/sra-tools)
+
+HMMER (https://hmmer.org)
+
+The steps in the pipeline are:
+1. Translate the genome sequences in all 6 frames using orfinder.jl
+2. Search for PPR motifs using HMMER and HMMs defined in doi: 10.1111/tpj.13121
+3. Classify PPR motifs and proteins using PPRfinder (code in the PPRfinder directory)
+4. Predict PPR targeting to organelles with Predotar (https://doi.org/10.1002/pmic.200300776)
