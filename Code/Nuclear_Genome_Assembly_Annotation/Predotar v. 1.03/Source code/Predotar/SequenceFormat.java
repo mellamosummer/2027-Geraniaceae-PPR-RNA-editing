@@ -1,0 +1,1 @@
+import java.io.*;public interface SequenceFormat {	public String getFormat();			public boolean isMyFormat(BufferedReader reader) throws IOException;			public Sequence readNextSequence(BufferedReader reader) throws IOException;		}

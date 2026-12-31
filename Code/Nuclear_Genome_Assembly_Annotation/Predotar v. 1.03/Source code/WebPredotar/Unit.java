@@ -1,0 +1,1 @@
+public class Unit {	public double activation = 0.0;	public double bias = 0.0;	public double[] weights = null;		public Unit(double[] w) {			weights = w;	}				public static double actLogistic(double sum, double bias) {				if (sum+bias<10000.0)			return 1.0/(1.0 + Math.exp(-sum-bias));		else			return 0.0;				}}							

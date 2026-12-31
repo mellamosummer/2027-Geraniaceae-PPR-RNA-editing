@@ -1,0 +1,716 @@
+// !$*UTF8*$!
+{
+	01F12F4CFEC8CE2211DB9C8B = {
+		activeBuildStyle = 00C6F11300C7E0327F000001;
+		activeExecutable = 06D05854FF24F2DB11DB9C8B;
+		activeTarget = 1601BCDBFEEE210811DB9C8B;
+		addToTargets = (
+			1601BCDBFEEE210811DB9C8B,
+		);
+		executables = (
+			06D05854FF24F2DB11DB9C8B,
+		);
+		perUserDictionary = {
+			PBXPerProjectTemplateStateSaveDate = 71661580;
+			PBXWorkspaceContents = (
+				{
+					LeftSlideOut = {
+						Split0 = {
+							Split0 = {
+								NavContent0 = {
+									bookmark = 3C5AD52B044578C400FE9A22;
+									history = (
+										F51D1978034455CC01FE24E8,
+										F51D19980344619101FE24E8,
+										3CF32F4D0444011E00FE9A22,
+										3CE867A5044455A300FE9A22,
+										3C3CAB2F0445682000FE9A22,
+										3C3CAB300445682000FE9A22,
+										3C3CAB310445682000FE9A22,
+										3CCC810504456EB400FE9A22,
+										3C5AD529044578C400FE9A22,
+										3C3CAB2D0445682000FE9A22,
+									);
+									prevStack = (
+										F51D197B034455CC01FE24E8,
+										F51D197C034455CC01FE24E8,
+										F51D197D034455CC01FE24E8,
+										F51D199B0344619101FE24E8,
+										F51D199C0344619101FE24E8,
+										F51D199D0344619101FE24E8,
+										F51D199E0344619101FE24E8,
+										3CE1DA73043C7CCA00FEA4BB,
+										3CEF0F6A0443F5C000FE9A22,
+										3CEF0F6B0443F5C000FE9A22,
+										3CF32F4F0444011E00FE9A22,
+										3CF32F500444011E00FE9A22,
+										3CF32F510444011E00FE9A22,
+										3CE867A9044455A300FE9A22,
+										3CE867AA044455A300FE9A22,
+										3CE867AB044455A300FE9A22,
+										3CE867AC044455A300FE9A22,
+										3CE867AD044455A300FE9A22,
+										3CBE7EE70445526900FE9A22,
+										3CBE7EE80445526900FE9A22,
+										3C3CAB330445682000FE9A22,
+										3C3CAB340445682000FE9A22,
+										3C3CAB350445682000FE9A22,
+										3C3CAB360445682000FE9A22,
+										3C3CAB370445682000FE9A22,
+										3C3CAB380445682000FE9A22,
+										3C3CAB390445682000FE9A22,
+										3CCC810604456EB400FE9A22,
+										3C5AD52A044578C400FE9A22,
+									);
+								};
+								NavCount = 1;
+								NavGeometry0 = {
+									Frame = "{{0, 0}, {665, 552}}";
+									NavBarVisible = YES;
+								};
+								NavSplitVertical = NO;
+							};
+							SplitCount = 1;
+							Tab1 = {
+								Debugger = {
+									Split0 = {
+										SplitCount = 2;
+									};
+									SplitCount = 1;
+									TabCount = 2;
+								};
+								LauncherConfigVersion = 7;
+							};
+							Tab2 = {
+								LauncherConfigVersion = 3;
+								Runner = {
+								};
+							};
+							TabCount = 5;
+						};
+						SplitCount = 1;
+						Tab1 = {
+							OptionsSetName = "Hierarchy, all classes";
+						};
+						TabCount = 5;
+					};
+				},
+			);
+			PBXWorkspaceGeometries = (
+				{
+					ContentSize = "{949, 864}";
+					LeftSlideOut = {
+						ActiveTab = 0;
+						ActiveTabName = PBXGroupTreeModule;
+						Collapsed = NO;
+						Frame = "{{0, 23}, {949, 841}}";
+						Split0 = {
+							ActiveTab = 2;
+							ActiveTabName = PBXBuildResultsModule;
+							Collapsed = NO;
+							Frame = "{{284, 0}, {665, 841}}";
+							Split0 = {
+								Frame = "{{0, 289}, {665, 552}}";
+							};
+							SplitCount = 1;
+							Tab0 = {
+								Frame = "{{0, 0}, {572, 214}}";
+							};
+							Tab1 = {
+								Debugger = {
+									Collapsed = NO;
+									Frame = "{{0, 0}, {572, 150}}";
+									Split0 = {
+										Frame = "{{0, 24}, {572, 126}}";
+										Split0 = {
+											Frame = "{{0, 0}, {279, 126}}";
+										};
+										Split1 = {
+											DebugVariablesTableConfiguration = (
+												Name,
+												123,
+												Value,
+												85,
+												Summary,
+												62.123,
+											);
+											Frame = "{{288, 0}, {284, 126}}";
+										};
+										SplitCount = 2;
+									};
+									SplitCount = 1;
+									Tab0 = {
+										Frame = "{{0, 0}, {100, 50}}";
+									};
+									Tab1 = {
+										Frame = "{{0, 0}, {100, 50}}";
+									};
+									TabCount = 2;
+									TabsVisible = YES;
+								};
+								Frame = "{{0, 0}, {572, 125}}";
+								LauncherConfigVersion = 7;
+							};
+							Tab2 = {
+								Frame = "{{0, 0}, {650, 127}}";
+								LauncherConfigVersion = 3;
+								Runner = {
+									Frame = "{{0, 0}, {650, 127}}";
+								};
+							};
+							Tab3 = {
+								BuildMessageFrame = "{{0, 0}, {667, 232}}";
+								BuildTranscriptFrame = "{{0, 241}, {667, 2}}";
+								BuildTranscriptFrameExpanded = YES;
+								Frame = "{{0, 0}, {665, 265}}";
+							};
+							Tab4 = {
+								Frame = "{{0, 0}, {612, 295}}";
+							};
+							TabCount = 5;
+							TabsVisible = YES;
+						};
+						SplitCount = 1;
+						Tab0 = {
+							Frame = "{{0, 0}, {260, 841}}";
+							GroupTreeTableConfiguration = (
+								TargetStatusColumn,
+								18,
+								MainColumn,
+								227,
+							);
+						};
+						Tab1 = {
+							ClassesFrame = "{{0, 0}, {247, 330}}";
+							ClassesTreeTableConfiguration = (
+								PBXBookColumnIdentifier,
+								20,
+								PBXClassColumnIdentifier,
+								204,
+							);
+							Frame = "{{0, 0}, {245, 549}}";
+							MembersFrame = "{{0, 339}, {247, 210}}";
+							MembersTreeTableConfiguration = (
+								PBXBookColumnIdentifier,
+								20,
+								PBXMethodColumnIdentifier,
+								203,
+							);
+						};
+						Tab2 = {
+							Frame = "{{0, 0}, {226, 549}}";
+						};
+						Tab3 = {
+							Frame = "{{0, 0}, {191, 549}}";
+							TargetTableConfiguration = (
+								ActiveObject,
+								16,
+								ObjectNames,
+								202.296,
+							);
+						};
+						Tab4 = {
+							BreakpointsTreeTableConfiguration = (
+								breakpointColumn,
+								138,
+								enabledColumn,
+								31,
+							);
+							Frame = "{{0, 0}, {191, 549}}";
+						};
+						TabCount = 5;
+						TabsVisible = YES;
+					};
+					NavBarShownByDefault = YES;
+					StatusViewVisible = YES;
+					Template = F5F68CF101725D4C0D7A8F4C;
+					ToolbarVisible = YES;
+					WindowLocation = "{62, 73}";
+				},
+			);
+			PBXWorkspaceStateSaveDate = 71661580;
+		};
+		perUserProjectItems = {
+			3C3CAB2D0445682000FE9A22 = 3C3CAB2D0445682000FE9A22;
+			3C3CAB2F0445682000FE9A22 = 3C3CAB2F0445682000FE9A22;
+			3C3CAB300445682000FE9A22 = 3C3CAB300445682000FE9A22;
+			3C3CAB310445682000FE9A22 = 3C3CAB310445682000FE9A22;
+			3C3CAB330445682000FE9A22 = 3C3CAB330445682000FE9A22;
+			3C3CAB340445682000FE9A22 = 3C3CAB340445682000FE9A22;
+			3C3CAB350445682000FE9A22 = 3C3CAB350445682000FE9A22;
+			3C3CAB360445682000FE9A22 = 3C3CAB360445682000FE9A22;
+			3C3CAB370445682000FE9A22 = 3C3CAB370445682000FE9A22;
+			3C3CAB380445682000FE9A22 = 3C3CAB380445682000FE9A22;
+			3C3CAB390445682000FE9A22 = 3C3CAB390445682000FE9A22;
+			3C5AD529044578C400FE9A22 = 3C5AD529044578C400FE9A22;
+			3C5AD52A044578C400FE9A22 = 3C5AD52A044578C400FE9A22;
+			3C5AD52B044578C400FE9A22 = 3C5AD52B044578C400FE9A22;
+			3CBE7EE70445526900FE9A22 = 3CBE7EE70445526900FE9A22;
+			3CBE7EE80445526900FE9A22 = 3CBE7EE80445526900FE9A22;
+			3CCC810504456EB400FE9A22 = 3CCC810504456EB400FE9A22;
+			3CCC810604456EB400FE9A22 = 3CCC810604456EB400FE9A22;
+			3CE1DA73043C7CCA00FEA4BB = 3CE1DA73043C7CCA00FEA4BB;
+			3CE867A5044455A300FE9A22 = 3CE867A5044455A300FE9A22;
+			3CE867A9044455A300FE9A22 = 3CE867A9044455A300FE9A22;
+			3CE867AA044455A300FE9A22 = 3CE867AA044455A300FE9A22;
+			3CE867AB044455A300FE9A22 = 3CE867AB044455A300FE9A22;
+			3CE867AC044455A300FE9A22 = 3CE867AC044455A300FE9A22;
+			3CE867AD044455A300FE9A22 = 3CE867AD044455A300FE9A22;
+			3CEF0F6A0443F5C000FE9A22 = 3CEF0F6A0443F5C000FE9A22;
+			3CEF0F6B0443F5C000FE9A22 = 3CEF0F6B0443F5C000FE9A22;
+			3CF32F4D0444011E00FE9A22 = 3CF32F4D0444011E00FE9A22;
+			3CF32F4F0444011E00FE9A22 = 3CF32F4F0444011E00FE9A22;
+			3CF32F500444011E00FE9A22 = 3CF32F500444011E00FE9A22;
+			3CF32F510444011E00FE9A22 = 3CF32F510444011E00FE9A22;
+			F51D1978034455CC01FE24E8 = F51D1978034455CC01FE24E8;
+			F51D197B034455CC01FE24E8 = F51D197B034455CC01FE24E8;
+			F51D197C034455CC01FE24E8 = F51D197C034455CC01FE24E8;
+			F51D197D034455CC01FE24E8 = F51D197D034455CC01FE24E8;
+			F51D19980344619101FE24E8 = F51D19980344619101FE24E8;
+			F51D199B0344619101FE24E8 = F51D199B0344619101FE24E8;
+			F51D199C0344619101FE24E8 = F51D199C0344619101FE24E8;
+			F51D199D0344619101FE24E8 = F51D199D0344619101FE24E8;
+			F51D199E0344619101FE24E8 = F51D199E0344619101FE24E8;
+		};
+		projectwideBuildSettings = {
+		};
+		wantsIndex = 1;
+		wantsSCM = -1;
+	};
+	01F12F4EFEC8CE6A11DB9C8B = {
+		uiCtxt = {
+			sepNavWindowFrame = "{{15, 239}, {750, 502}}";
+		};
+	};
+	06D05854FF24F2DB11DB9C8B = {
+		activeArgIndex = 2147483647;
+		activeArgIndices = (
+		);
+		argumentStrings = (
+		);
+		configStateDict = {
+		};
+		debuggerPlugin = JavaDebugging;
+		dylibVariantSuffix = "";
+		enableDebugStr = 0;
+		environmentEntries = (
+		);
+		isa = PBXExecutable;
+		name = Predotar;
+		shlibInfoDictList = (
+		);
+		sourceDirectories = (
+		);
+	};
+	1601BCDBFEEE210811DB9C8B = {
+		activeExec = 0;
+		executables = (
+			06D05854FF24F2DB11DB9C8B,
+		);
+	};
+	3C3CAB2D0445682000FE9A22 = {
+		fRef = 0C33975A004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Sequence.java: composition";
+		rLen = 11;
+		rLoc = 727;
+		rType = 0;
+		vrLen = 1136;
+		vrLoc = 688;
+	};
+	3C3CAB2F0445682000FE9A22 = {
+		fRef = 1155D8F300451934C133A531;
+		isa = PBXTextBookmark;
+		name = "Predictor.java: numerize";
+		rLen = 0;
+		rLoc = 4720;
+		rType = 0;
+		vrLen = 993;
+		vrLoc = 4254;
+	};
+	3C3CAB300445682000FE9A22 = {
+		fRef = F5028AAF0111AC6501000001;
+		isa = PBXTextBookmark;
+		name = "CpPredictor.java: numerize";
+		rLen = 0;
+		rLoc = 654;
+		rType = 0;
+		vrLen = 1027;
+		vrLoc = 0;
+	};
+	3C3CAB310445682000FE9A22 = {
+		fRef = F5CA5CE10114245301000001;
+		isa = PBXTextBookmark;
+		name = "MtPredictor.java: numerize";
+		rLen = 0;
+		rLoc = 654;
+		rType = 0;
+		vrLen = 1027;
+		vrLoc = 0;
+	};
+	3C3CAB330445682000FE9A22 = {
+		fRef = 1155D8F300451934C133A531;
+		isa = PBXTextBookmark;
+		name = "Predictor.java: predict";
+		rLen = 7;
+		rLoc = 5110;
+		rType = 0;
+		vrLen = 722;
+		vrLoc = 0;
+	};
+	3C3CAB340445682000FE9A22 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: 285";
+		rLen = 0;
+		rLoc = 12271;
+		rType = 0;
+		vrLen = 1402;
+		vrLoc = 516;
+	};
+	3C3CAB350445682000FE9A22 = {
+		fRef = 0C33975A004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Sequence.java: composition";
+		rLen = 11;
+		rLoc = 727;
+		rType = 0;
+		vrLen = 1136;
+		vrLoc = 688;
+	};
+	3C3CAB360445682000FE9A22 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: 285";
+		rLen = 0;
+		rLoc = 12271;
+		rType = 0;
+		vrLen = 1340;
+		vrLoc = 516;
+	};
+	3C3CAB370445682000FE9A22 = {
+		fRef = 1155D8F300451934C133A531;
+		isa = PBXTextBookmark;
+		name = "Predictor.java: numerize";
+		rLen = 0;
+		rLoc = 4720;
+		rType = 0;
+		vrLen = 993;
+		vrLoc = 4254;
+	};
+	3C3CAB380445682000FE9A22 = {
+		fRef = F5028AAF0111AC6501000001;
+		isa = PBXTextBookmark;
+		name = "CpPredictor.java: numerize";
+		rLen = 0;
+		rLoc = 654;
+		rType = 0;
+		vrLen = 1027;
+		vrLoc = 0;
+	};
+	3C3CAB390445682000FE9A22 = {
+		fRef = F5CA5CE10114245301000001;
+		isa = PBXTextBookmark;
+		name = "MtPredictor.java: numerize";
+		rLen = 0;
+		rLoc = 654;
+		rType = 0;
+		vrLen = 1027;
+		vrLoc = 0;
+	};
+	3C5AD529044578C400FE9A22 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: main";
+		rLen = 0;
+		rLoc = 1045;
+		rType = 0;
+		vrLen = 1294;
+		vrLoc = 242;
+	};
+	3C5AD52A044578C400FE9A22 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: main";
+		rLen = 0;
+		rLoc = 1045;
+		rType = 0;
+		vrLen = 1294;
+		vrLoc = 242;
+	};
+	3C5AD52B044578C400FE9A22 = {
+		fRef = 0C33975A004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Sequence.java: h";
+		rLen = 381;
+		rLoc = 2396;
+		rType = 0;
+		vrLen = 753;
+		vrLoc = 2034;
+	};
+	3CBE7EE70445526900FE9A22 = {
+		fRef = 1155D8F300451934C133A531;
+		isa = PBXTextBookmark;
+		name = "Predictor.java: predict";
+		rLen = 7;
+		rLoc = 5110;
+		rType = 0;
+		vrLen = 1781;
+		vrLoc = 2485;
+	};
+	3CBE7EE80445526900FE9A22 = {
+		fRef = F5028AAF0111AC6501000001;
+		isa = PBXTextBookmark;
+		name = "CpPredictor.java: numerize";
+		rLen = 8;
+		rLoc = 222;
+		rType = 0;
+		vrLen = 1025;
+		vrLoc = 0;
+	};
+	3CCC810504456EB400FE9A22 = {
+		fRef = F5CA5CE30114255B01000001;
+		isa = PBXTextBookmark;
+		name = "SpPredictor.java: numerize";
+		rLen = 0;
+		rLoc = 654;
+		rType = 0;
+		vrLen = 1072;
+		vrLoc = 85;
+	};
+	3CCC810604456EB400FE9A22 = {
+		fRef = F5CA5CE30114255B01000001;
+		isa = PBXTextBookmark;
+		name = "SpPredictor.java: numerize";
+		rLen = 0;
+		rLoc = 654;
+		rType = 0;
+		vrLen = 1072;
+		vrLoc = 85;
+	};
+	3CE1DA73043C7CCA00FEA4BB = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: 285";
+		rLen = 0;
+		rLoc = 12271;
+		rType = 0;
+		vrLen = 1077;
+		vrLoc = 2443;
+	};
+	3CE867A5044455A300FE9A22 = {
+		fRef = 0C33975C004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Unit.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 342;
+		vrLoc = 0;
+	};
+	3CE867A9044455A300FE9A22 = {
+		fRef = 0C33975C004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Unit.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 342;
+		vrLoc = 0;
+	};
+	3CE867AA044455A300FE9A22 = {
+		fRef = 0C33975A004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Sequence.java: composition";
+		rLen = 11;
+		rLoc = 727;
+		rType = 0;
+		vrLen = 587;
+		vrLoc = 0;
+	};
+	3CE867AB044455A300FE9A22 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: 285";
+		rLen = 0;
+		rLoc = 12271;
+		rType = 0;
+		vrLen = 1487;
+		vrLoc = 10784;
+	};
+	3CE867AC044455A300FE9A22 = {
+		fRef = F5CA5CE10114245301000001;
+		isa = PBXTextBookmark;
+		name = "MtPredictor.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1025;
+		vrLoc = 0;
+	};
+	3CE867AD044455A300FE9A22 = {
+		fRef = 0C33975A004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Sequence.java: composition";
+		rLen = 11;
+		rLoc = 727;
+		rType = 0;
+		vrLen = 690;
+		vrLoc = 1600;
+	};
+	3CEF0F6A0443F5C000FE9A22 = {
+		fRef = 1155D8F300451934C133A531;
+		isa = PBXTextBookmark;
+		name = "Predictor.java: predict";
+		rLen = 7;
+		rLoc = 5110;
+		rType = 0;
+		vrLen = 765;
+		vrLoc = 4758;
+	};
+	3CEF0F6B0443F5C000FE9A22 = {
+		fRef = F5028AAF0111AC6501000001;
+		isa = PBXTextBookmark;
+		name = "CpPredictor.java: numerize";
+		rLen = 8;
+		rLoc = 222;
+		rType = 0;
+		vrLen = 1151;
+		vrLoc = 189;
+	};
+	3CF32F4D0444011E00FE9A22 = {
+		fRef = 0C33975B004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "SequenceFormat.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 240;
+		vrLoc = 0;
+	};
+	3CF32F4F0444011E00FE9A22 = {
+		fRef = 0C33975A004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "Sequence.java: composition";
+		rLen = 11;
+		rLoc = 727;
+		rType = 0;
+		vrLen = 825;
+		vrLoc = 1372;
+	};
+	3CF32F500444011E00FE9A22 = {
+		fRef = F5028AAF0111AC6501000001;
+		isa = PBXTextBookmark;
+		name = "CpPredictor.java: numerize";
+		rLen = 8;
+		rLoc = 222;
+		rType = 0;
+		vrLen = 1025;
+		vrLoc = 0;
+	};
+	3CF32F510444011E00FE9A22 = {
+		fRef = 0C33975B004167E1C133A531;
+		isa = PBXTextBookmark;
+		name = "SequenceFormat.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 240;
+		vrLoc = 0;
+	};
+	F51D1978034455CC01FE24E8 = {
+		fRef = F51D19750344549801FE24E8;
+		isa = PBXTextBookmark;
+		name = "EMBLFormat.java: 83";
+		rLen = 0;
+		rLoc = 1238;
+		rType = 0;
+		vrLen = 582;
+		vrLoc = 0;
+	};
+	F51D197B034455CC01FE24E8 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1233;
+		vrLoc = 0;
+	};
+	F51D197C034455CC01FE24E8 = {
+		fRef = F51D19750344549801FE24E8;
+		isa = PBXTextBookmark;
+		name = "EMBLFormat.java: 83";
+		rLen = 0;
+		rLoc = 1238;
+		rType = 0;
+		vrLen = 582;
+		vrLoc = 0;
+	};
+	F51D197D034455CC01FE24E8 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: predictSequence";
+		rLen = 0;
+		rLoc = 12006;
+		rType = 0;
+		vrLen = 1755;
+		vrLoc = 7091;
+	};
+	F51D19980344619101FE24E8 = {
+		fRef = 0DA81BA400427E6DC133A531;
+		isa = PBXTextBookmark;
+		name = "FastaFormat.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 630;
+		vrLoc = 0;
+	};
+	F51D199B0344619101FE24E8 = {
+		fRef = 01F12F4EFEC8CE6A11DB9C8B;
+		isa = PBXTextBookmark;
+		name = "Predotar.java: predictSequence";
+		rLen = 0;
+		rLoc = 12146;
+		rType = 0;
+		vrLen = 837;
+		vrLoc = 5801;
+	};
+	F51D199C0344619101FE24E8 = {
+		fRef = F5028AAF0111AC6501000001;
+		isa = PBXTextBookmark;
+		name = "CpPredictor.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1025;
+		vrLoc = 0;
+	};
+	F51D199D0344619101FE24E8 = {
+		fRef = 0DA81BA400427E6DC133A531;
+		isa = PBXTextBookmark;
+		name = "FastaFormat.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 630;
+		vrLoc = 0;
+	};
+	F51D199E0344619101FE24E8 = {
+		fRef = 1155D8F300451934C133A531;
+		isa = PBXTextBookmark;
+		name = "Predictor.java: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 890;
+		vrLoc = 4966;
+	};
+	F5CA5CE10114245301000001 = {
+		uiCtxt = {
+			sepNavWindowFrame = "{{15, 239}, {750, 502}}";
+		};
+	};
+}

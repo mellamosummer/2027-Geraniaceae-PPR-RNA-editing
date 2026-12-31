@@ -1,0 +1,344 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 38;
+	objects = {
+		00E6828EFEC88D1A11DB9C8B = {
+			buildStyles = (
+				130F8B95001BDF0A11CA292A,
+				130F8B96001BDF0A11CA292A,
+			);
+			hasScannedForEncodings = 1;
+			isa = PBXProject;
+			mainGroup = 00E6828FFEC88D1A11DB9C8B;
+			productRefGroup = 0120612AFEC8923411DB9C8B;
+			projectDirPath = "";
+			targets = (
+				130F8B90001BDF0A11CA292A,
+			);
+		};
+		00E6828FFEC88D1A11DB9C8B = {
+			children = (
+				010341B7FEEF030011DB9C8B,
+				0120612AFEC8923411DB9C8B,
+				F5F2E7BE01C01BC601610F79,
+				F5F2E7BF01C01BC601610F79,
+				F5F2E7C001C01BC601610F79,
+				F5F2E7C101C01BC601610F79,
+				F5F2E7C201C01BC601610F79,
+				F5F2E7C301C01BC601610F79,
+				F5F2E7C401C01BC601610F79,
+				F5F2E7C501C01BC601610F79,
+				F5F2E7C601C01BC601610F79,
+				F5F2E7C701C01BC601610F79,
+				F5F2E7C801C01BC601610F79,
+				F6423A3001E0D74D012C7F58,
+				F51D195F0344474E01FE24E8,
+			);
+			isa = PBXGroup;
+			refType = 4;
+		};
+//000
+//001
+//002
+//003
+//004
+//010
+//011
+//012
+//013
+//014
+		010341B7FEEF030011DB9C8B = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = WebPredotar.java;
+			refType = 4;
+		};
+		0120612AFEC8923411DB9C8B = {
+			children = (
+				F51D195E03443E7601FE24E8,
+			);
+			isa = PBXGroup;
+			name = Products;
+			refType = 4;
+		};
+//010
+//011
+//012
+//013
+//014
+//130
+//131
+//132
+//133
+//134
+		130F8B90001BDF0A11CA292A = {
+			buildPhases = (
+				130F8B91001BDF0A11CA292A,
+				130F8B93001BDF0A11CA292A,
+				130F8B94001BDF0A11CA292A,
+			);
+			buildSettings = {
+				JAVA_ARCHIVE_CLASSES = YES;
+				JAVA_ARCHIVE_TYPE = JAR;
+				JAVA_COMPILER = /usr/bin/javac;
+				JAVA_SOURCE_SUBDIR = .;
+				PRODUCT_NAME = WebPredotar;
+				PURE_JAVA = YES;
+				REZ_EXECUTABLE = YES;
+			};
+			dependencies = (
+			);
+			isa = PBXToolTarget;
+			name = WebPredotar;
+			productInstallPath = /usr/local/bin;
+			productName = WebPredotar;
+			productReference = F51D195E03443E7601FE24E8;
+		};
+		130F8B91001BDF0A11CA292A = {
+			buildActionMask = 2147483647;
+			files = (
+				130F8B92001BDF0A11CA292A,
+				F5F2E7C901C01BC601610F79,
+				F5F2E7CA01C01BC601610F79,
+				F5F2E7CB01C01BC601610F79,
+				F5F2E7CC01C01BC601610F79,
+				F5F2E7CD01C01BC601610F79,
+				F5F2E7CE01C01BC601610F79,
+				F5F2E7CF01C01BC601610F79,
+				F5F2E7D001C01BC601610F79,
+				F5F2E7D101C01BC601610F79,
+				F5F2E7D201C01BC601610F79,
+				F5F2E7D301C01BC601610F79,
+				F6423A3101E0D74D012C7F58,
+			);
+			isa = PBXSourcesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		130F8B92001BDF0A11CA292A = {
+			fileRef = 010341B7FEEF030011DB9C8B;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		130F8B93001BDF0A11CA292A = {
+			buildActionMask = 2147483647;
+			files = (
+			);
+			isa = PBXJavaArchiveBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		130F8B94001BDF0A11CA292A = {
+			buildActionMask = 2147483647;
+			files = (
+				F51D19600344474E01FE24E8,
+			);
+			isa = PBXFrameworksBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		130F8B95001BDF0A11CA292A = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+			};
+			isa = PBXBuildStyle;
+			name = Development;
+		};
+		130F8B96001BDF0A11CA292A = {
+			buildRules = (
+			);
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+			};
+			isa = PBXBuildStyle;
+			name = Deployment;
+		};
+//130
+//131
+//132
+//133
+//134
+//F50
+//F51
+//F52
+//F53
+//F54
+		F51D195E03443E7601FE24E8 = {
+			includeInIndex = 0;
+			isa = PBXZipArchiveReference;
+			path = WebPredotar.jar;
+			refType = 3;
+		};
+		F51D195F0344474E01FE24E8 = {
+			includeInIndex = 1;
+			isa = PBXZipArchiveReference;
+			name = servlet.jar;
+			path = "/Users/Shared/jakarta-tomcat-4.1.12/common/lib/servlet.jar";
+			refType = 0;
+		};
+		F51D19600344474E01FE24E8 = {
+			fileRef = F51D195F0344474E01FE24E8;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7BE01C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = CpPredictor.java;
+			refType = 4;
+		};
+		F5F2E7BF01C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = FastaFormat.java;
+			refType = 4;
+		};
+		F5F2E7C001C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = GenbankFormat.java;
+			refType = 4;
+		};
+		F5F2E7C101C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = InvalidSequenceException.java;
+			refType = 4;
+		};
+		F5F2E7C201C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = MtPredictor.java;
+			refType = 4;
+		};
+		F5F2E7C301C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = Predictor.java;
+			refType = 4;
+		};
+		F5F2E7C401C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = RawFormat.java;
+			refType = 4;
+		};
+		F5F2E7C501C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = Sequence.java;
+			refType = 4;
+		};
+		F5F2E7C601C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = SequenceFormat.java;
+			refType = 4;
+		};
+		F5F2E7C701C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = SpPredictor.java;
+			refType = 4;
+		};
+		F5F2E7C801C01BC601610F79 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = Unit.java;
+			refType = 4;
+		};
+		F5F2E7C901C01BC601610F79 = {
+			fileRef = F5F2E7BE01C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7CA01C01BC601610F79 = {
+			fileRef = F5F2E7BF01C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7CB01C01BC601610F79 = {
+			fileRef = F5F2E7C001C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7CC01C01BC601610F79 = {
+			fileRef = F5F2E7C101C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7CD01C01BC601610F79 = {
+			fileRef = F5F2E7C201C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7CE01C01BC601610F79 = {
+			fileRef = F5F2E7C301C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7CF01C01BC601610F79 = {
+			fileRef = F5F2E7C401C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7D001C01BC601610F79 = {
+			fileRef = F5F2E7C501C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7D101C01BC601610F79 = {
+			fileRef = F5F2E7C601C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7D201C01BC601610F79 = {
+			fileRef = F5F2E7C701C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+		F5F2E7D301C01BC601610F79 = {
+			fileRef = F5F2E7C801C01BC601610F79;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+//F50
+//F51
+//F52
+//F53
+//F54
+//F60
+//F61
+//F62
+//F63
+//F64
+		F6423A3001E0D74D012C7F58 = {
+			fileEncoding = 30;
+			isa = PBXFileReference;
+			path = EMBLFormat.java;
+			refType = 4;
+		};
+		F6423A3101E0D74D012C7F58 = {
+			fileRef = F6423A3001E0D74D012C7F58;
+			isa = PBXBuildFile;
+			settings = {
+			};
+		};
+	};
+	rootObject = 00E6828EFEC88D1A11DB9C8B;
+}

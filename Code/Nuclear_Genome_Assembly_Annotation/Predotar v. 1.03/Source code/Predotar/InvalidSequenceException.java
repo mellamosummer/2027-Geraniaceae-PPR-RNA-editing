@@ -1,0 +1,1 @@
+public class InvalidSequenceException extends Exception {	public Sequence seq;	public InvalidSequenceException(Sequence s, String errorMessage) {		super(errorMessage);				seq = s;	}}

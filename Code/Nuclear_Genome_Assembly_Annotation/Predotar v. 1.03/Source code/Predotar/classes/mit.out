@@ -1,0 +1,608 @@
+Predotar v. 1.01 using plant predictors
+initializing predictors...
+initializing sequence formats...
+reading mit.clean.classified.prop
+format assumed to be FastA
+Seq	Mit	Plast	ER	None	Prediction
+AATM_CHICK	0.88	0.00	0.02	0.11	mitochondrial
+AATM_RAT	0.52	0.02	0.06	0.44	mitochondrial
+AATM_YEAST	0.62	0.00	0.01	0.38	mitochondrial
+ABC1_YEAST	0.89	0.00	0.02	0.10	mitochondrial
+ABC7_HUMAN	0.68	0.01	0.07	0.30	mitochondrial
+ABF2_YEAST	0.38	0.00	0.00	0.62	possibly mitochondrial
+AC48_MOUSE	0.87	0.00	0.01	0.13	mitochondrial
+ACDL_PIG	0.70	0.00	0.04	0.29	mitochondrial
+ACDL_RAT	0.91	0.00	0.05	0.08	mitochondrial
+ACDM_CAEEL	0.84	0.09	0.00	0.14	mitochondrial
+ACDM_PIG	0.86	0.01	0.03	0.14	mitochondrial
+ACDV_BOVIN	0.76	0.01	0.02	0.23	mitochondrial
+ACDV_RAT	0.61	0.01	0.00	0.39	mitochondrial
+ACON_CAEEL	0.55	0.00	0.04	0.43	mitochondrial
+ACON_PIG	0.78	0.00	0.04	0.21	mitochondrial
+ACON_SCHPO	0.55	0.21	0.00	0.36	mitochondrial
+ACON_YEAST	0.82	0.00	0.01	0.18	mitochondrial
+ACPM_HUMAN	0.72	0.15	0.02	0.23	mitochondrial
+ACPM_NEUCR	0.90	0.00	0.02	0.10	mitochondrial
+ACPM_SCHPO	0.88	0.02	0.02	0.12	mitochondrial
+ACPM_YEAST	0.91	0.01	0.01	0.09	mitochondrial
+ADH3_KLULA	0.89	0.00	0.00	0.11	mitochondrial
+ADH4_KLULA	0.92	0.00	0.00	0.08	mitochondrial
+ADRO_BOVIN	0.88	0.00	0.01	0.12	mitochondrial
+ADRO_HUMAN	0.88	0.00	0.04	0.12	mitochondrial
+ADRO_RAT	0.84	0.00	0.03	0.16	mitochondrial
+ADRO_YEAST	0.59	0.03	0.00	0.40	mitochondrial
+ADX2_BOVIN	0.81	0.03	0.00	0.18	mitochondrial
+ADX_PIG	0.70	0.02	0.01	0.29	mitochondrial
+ALAM_YEAST	0.72	0.11	0.01	0.25	mitochondrial
+AOX_ASPNG	0.33	0.02	0.02	0.64	possibly mitochondrial
+AOX_HANAN	0.85	0.00	0.00	0.15	mitochondrial
+AOX_TRYBB	0.57	0.01	0.03	0.41	mitochondrial
+AR56_CANAL	0.68	0.00	0.02	0.31	mitochondrial
+AR56_NEUCR	0.89	0.03	0.01	0.11	mitochondrial
+AR56_YEAST	0.50	0.22	0.07	0.36	mitochondrial
+ARG2_HUMAN	0.83	0.00	0.00	0.17	mitochondrial
+ARG2_RAT	0.90	0.00	0.00	0.10	mitochondrial
+ARGD_YEAST	0.75	0.00	0.00	0.25	mitochondrial
+AT92_MOUSE	0.84	0.20	0.01	0.13	mitochondrial
+AT92_RAT	0.80	0.03	0.00	0.19	mitochondrial
+AT92_SHEEP	0.75	0.23	0.00	0.20	mitochondrial
+AT93_HUMAN	0.73	0.05	0.00	0.26	mitochondrial
+AT93_MOUSE	0.89	0.01	0.01	0.11	mitochondrial
+ATM1_YEAST	0.84	0.01	0.02	0.16	mitochondrial
+ATP2_CHLRE	0.80	0.02	0.02	0.19	mitochondrial
+ATPA_DROME	0.81	0.12	0.01	0.17	mitochondrial
+ATPA_KLULA	0.92	0.01	0.00	0.08	mitochondrial
+ATPA_MOUSE	0.88	0.00	0.04	0.12	mitochondrial
+ATPA_SCHPO	0.85	0.00	0.06	0.14	mitochondrial
+ATPA_XENLA	0.90	0.00	0.02	0.10	mitochondrial
+ATPA_YEAST	0.91	0.05	0.00	0.09	mitochondrial
+ATPB_DROVI	0.56	0.00	0.00	0.44	mitochondrial
+ATPB_HEMPU	0.86	0.02	0.00	0.14	mitochondrial
+ATPB_HUMAN	0.90	0.02	0.03	0.10	mitochondrial
+ATPB_KLULA	0.83	0.03	0.04	0.16	mitochondrial
+ATPB_NEUCR	0.90	0.00	0.00	0.10	mitochondrial
+ATPB_RAT	0.91	0.03	0.01	0.09	mitochondrial
+ATPB_SCHPO	0.91	0.00	0.01	0.09	mitochondrial
+ATPB_YEAST	0.80	0.15	0.02	0.17	mitochondrial
+ATPC_MANSE	0.84	0.07	0.03	0.14	mitochondrial
+ATPD_AGABI	0.80	0.01	0.04	0.19	mitochondrial
+ATPD_CAEEL	0.87	0.00	0.01	0.13	mitochondrial
+ATPD_KLULA	0.92	0.00	0.02	0.08	mitochondrial
+ATPF_DROME	0.85	0.04	0.00	0.14	mitochondrial
+ATPF_RAT	0.73	0.05	0.02	0.25	mitochondrial
+ATPF_YEAST	0.78	0.00	0.03	0.22	mitochondrial
+ATPG_DROME	0.35	0.00	0.13	0.56	possibly mitochondrial
+ATPG_HUMAN	0.49	0.10	0.02	0.45	mitochondrial
+ATPG_KLULA	0.78	0.01	0.00	0.21	mitochondrial
+ATPG_YEAST	0.55	0.03	0.00	0.44	mitochondrial
+ATPO_BOVIN	0.27	0.19	0.00	0.59	possibly mitochondrial
+ATPO_RAT	0.51	0.32	0.00	0.33	mitochondrial
+ATPO_YEAST	0.89	0.02	0.00	0.10	mitochondrial
+ATPS_YEAST	0.80	0.00	0.01	0.20	mitochondrial
+BCAM_HUMAN	0.35	0.00	0.07	0.60	possibly mitochondrial
+BCKD_RAT	0.72	0.14	0.08	0.22	mitochondrial
+BLI4_NEUCR	0.66	0.15	0.00	0.29	mitochondrial
+C11A_HUMAN	0.85	0.00	0.01	0.15	mitochondrial
+C11A_ONCMY	0.40	0.12	0.05	0.50	possibly mitochondrial
+C11A_RAT	0.80	0.00	0.02	0.20	mitochondrial
+C11A_SHEEP	0.83	0.00	0.02	0.16	mitochondrial
+C1TM_YEAST	0.90	0.05	0.00	0.09	mitochondrial
+C301_DROME	0.48	0.06	0.00	0.49	possibly mitochondrial
+C302_DROME	0.64	0.00	0.00	0.36	mitochondrial
+C560_HUMAN	0.77	0.01	0.02	0.22	mitochondrial
+CA5B_HUMAN	0.81	0.00	0.02	0.19	mitochondrial
+CA5B_MOUSE	0.77	0.06	0.02	0.22	mitochondrial
+CACP_CANTR	0.62	0.04	0.01	0.36	mitochondrial
+CAH5_HUMAN	0.50	0.01	0.04	0.48	mitochondrial
+CAH5_MOUSE	0.68	0.00	0.08	0.29	mitochondrial
+CAH5_RAT	0.74	0.00	0.01	0.26	mitochondrial
+CARA_TRIVE	0.84	0.18	0.00	0.13	mitochondrial
+CBS1_YEAST	0.35	0.01	0.01	0.64	possibly mitochondrial
+CCA1_YEAST	0.38	0.07	0.01	0.57	possibly mitochondrial
+CCA4_DROME	0.84	0.00	0.01	0.15	mitochondrial
+CCA5_DROME	0.48	0.00	0.01	0.51	possibly mitochondrial
+CCB1_DROAC	0.45	0.00	0.00	0.55	possibly mitochondrial
+CCB2_DROME	0.78	0.00	0.00	0.22	mitochondrial
+CCC1_DROME	0.64	0.00	0.00	0.36	mitochondrial
+CCD1_DROME	0.44	0.04	0.03	0.52	possibly mitochondrial
+CCE1_DROME	0.35	0.01	0.01	0.64	possibly mitochondrial
+CCPR_YEAST	0.81	0.05	0.07	0.17	mitochondrial
+CH60_LEIMA	0.50	0.00	0.00	0.50	mitochondrial
+CH60_MOUSE	0.92	0.00	0.01	0.08	mitochondrial
+CH60_TRYCR	0.73	0.00	0.00	0.27	mitochondrial
+CH63_HELVI	0.62	0.00	0.00	0.38	mitochondrial
+CISY_CAEEL	0.60	0.00	0.07	0.37	mitochondrial
+CISY_CANTR	0.34	0.03	0.00	0.64	possibly mitochondrial
+CISY_EMENI	0.79	0.56	0.00	0.09	mitochondrial
+CISY_NEUCR	0.81	0.14	0.00	0.16	mitochondrial
+CISY_PIG	0.84	0.01	0.03	0.15	mitochondrial
+CISY_SCHPO	0.78	0.03	0.01	0.21	mitochondrial
+CISY_TETTH	0.52	0.01	0.00	0.48	mitochondrial
+CO7R_MOUSE	0.44	0.08	0.00	0.52	possibly mitochondrial
+COQ1_YEAST	0.73	0.02	0.03	0.26	mitochondrial
+COQ2_SCHPO	0.83	0.02	0.03	0.16	mitochondrial
+COQ2_YEAST	0.90	0.01	0.00	0.10	mitochondrial
+COX4_DICDI	0.88	0.00	0.01	0.12	mitochondrial
+COX4_SCHPO	0.64	0.02	0.00	0.35	mitochondrial
+COX4_YEAST	0.86	0.00	0.01	0.14	mitochondrial
+COX5_NEUCR	0.83	0.00	0.00	0.17	mitochondrial
+COXA_DROME	0.87	0.01	0.00	0.13	mitochondrial
+COXA_HUMAN	0.85	0.01	0.00	0.15	mitochondrial
+COXA_RAT	0.90	0.01	0.02	0.09	mitochondrial
+COXA_YEAST	0.80	0.01	0.00	0.20	mitochondrial
+COXB_MOUSE	0.91	0.00	0.03	0.09	mitochondrial
+COXB_RAT	0.90	0.00	0.03	0.10	mitochondrial
+COXB_YEAST	0.89	0.00	0.00	0.11	mitochondrial
+COXE_CYPCA	0.46	0.02	0.03	0.51	possibly mitochondrial
+COXE_HUMAN	0.83	0.09	0.00	0.16	mitochondrial
+COXE_ONCMY	0.63	0.16	0.03	0.30	mitochondrial
+COXE_RAT	0.34	0.17	0.06	0.51	possibly mitochondrial
+COXE_SCHPO	0.54	0.01	0.01	0.45	mitochondrial
+COXE_YEAST	0.67	0.00	0.01	0.32	mitochondrial
+COXT_KLULA	0.77	0.00	0.03	0.22	mitochondrial
+COXT_YEAST	0.77	0.01	0.00	0.23	mitochondrial
+COXX_HUMAN	0.20	0.11	0.03	0.69	none
+COXX_YEAST	0.47	0.00	0.00	0.53	possibly mitochondrial
+COXZ_HUMAN	0.82	0.00	0.06	0.17	mitochondrial
+COXZ_YEAST	0.68	0.00	0.06	0.31	mitochondrial
+CP24_HUMAN	0.62	0.04	0.01	0.36	mitochondrial
+CP24_RAT	0.72	0.01	0.01	0.28	mitochondrial
+CP27_HUMAN	0.91	0.00	0.03	0.08	mitochondrial
+CP27_RAT	0.87	0.00	0.10	0.12	mitochondrial
+CP2B_HUMAN	0.73	0.00	0.01	0.26	mitochondrial
+CP2B_RAT	0.65	0.01	0.00	0.35	mitochondrial
+CPN1_CAVPO	0.70	0.01	0.12	0.26	mitochondrial
+CPN1_MESAU	0.87	0.02	0.02	0.13	mitochondrial
+CPN1_PIG	0.29	0.01	0.12	0.62	possibly mitochondrial
+CPN1_RANCA	0.58	0.00	0.00	0.41	mitochondrial
+CPN1_SHEEP	0.82	0.00	0.12	0.16	mitochondrial
+CPN2_HUMAN	0.66	0.03	0.03	0.32	mitochondrial
+CPN3_RAT	0.57	0.10	0.01	0.38	mitochondrial
+CPSM_RANCA	0.74	0.00	0.01	0.25	mitochondrial
+CPSM_RAT	0.70	0.00	0.02	0.30	mitochondrial
+CPT2_HUMAN	0.89	0.00	0.01	0.11	mitochondrial
+CPT2_RAT	0.71	0.00	0.10	0.26	mitochondrial
+CY1_HUMAN	0.73	0.12	0.02	0.23	mitochondrial
+CY1_NEUCR	0.89	0.02	0.00	0.11	mitochondrial
+CY1_YEAST	0.60	0.00	0.03	0.39	mitochondrial
+CYB2_HANAN	0.84	0.02	0.01	0.16	mitochondrial
+CYB2_YEAST	0.82	0.00	0.01	0.18	mitochondrial
+CYPC_YEAST	0.90	0.00	0.00	0.10	mitochondrial
+CYPH_NEUCR	0.79	0.04	0.01	0.20	mitochondrial
+CYPM_HUMAN	0.86	0.00	0.02	0.13	mitochondrial
+CYPM_RAT	0.88	0.00	0.03	0.12	mitochondrial
+D3D2_HUMAN	0.89	0.00	0.03	0.10	mitochondrial
+D3D2_RAT	0.92	0.00	0.01	0.08	mitochondrial
+D3HI_DROME	0.39	0.02	0.07	0.55	possibly mitochondrial
+D3HI_HUMAN	0.74	0.04	0.04	0.24	mitochondrial
+D3HI_RAT	0.81	0.02	0.01	0.18	mitochondrial
+DCMC_ANSAN	0.73	0.00	0.11	0.24	mitochondrial
+DECR_RAT	0.37	0.00	0.03	0.61	possibly mitochondrial
+DGK_HUMAN	0.82	0.01	0.04	0.17	mitochondrial
+DHA4_YEAST	0.75	0.02	0.03	0.24	mitochondrial
+DHA5_YEAST	0.88	0.01	0.08	0.11	mitochondrial
+DHAM_BOVIN	0.91	0.00	0.05	0.08	mitochondrial
+DHAM_HUMAN	0.91	0.00	0.03	0.09	mitochondrial
+DHAM_LEITA	0.53	0.00	0.02	0.46	mitochondrial
+DHAX_YEAST	0.85	0.00	0.02	0.15	mitochondrial
+DHE3_RAT	0.60	0.01	0.08	0.36	mitochondrial
+DHE4_HUMAN	0.90	0.00	0.03	0.10	mitochondrial
+DHSA_BOVIN	0.88	0.00	0.02	0.11	mitochondrial
+DHSA_DROME	0.34	0.00	0.00	0.66	possibly mitochondrial
+DHSA_HUMAN	0.81	0.00	0.02	0.18	mitochondrial
+DHSA_YEAST	0.90	0.00	0.00	0.10	mitochondrial
+DHSB_DROME	0.68	0.02	0.00	0.32	mitochondrial
+DHSB_HUMAN	0.86	0.00	0.05	0.13	mitochondrial
+DHSB_MYCGR	0.92	0.00	0.03	0.08	mitochondrial
+DHSB_USTMA	0.77	0.15	0.03	0.19	mitochondrial
+DHSD_ASCSU	0.89	0.00	0.04	0.11	mitochondrial
+DHSD_BOVIN	0.78	0.01	0.07	0.21	mitochondrial
+DHSD_CAEEL	0.61	0.14	0.01	0.33	mitochondrial
+DHSD_HUMAN	0.55	0.01	0.12	0.39	mitochondrial
+DHSX_YEAST	0.74	0.00	0.00	0.25	mitochondrial
+DLD1_KLULA	0.89	0.01	0.00	0.11	mitochondrial
+DLD1_YEAST	0.86	0.00	0.00	0.14	mitochondrial
+DLDH_PIG	0.67	0.01	0.02	0.32	mitochondrial
+DLDH_SCHPO	0.78	0.00	0.00	0.22	mitochondrial
+DPOG_DROME	0.47	0.01	0.00	0.53	possibly mitochondrial
+DPS1_YEAST	0.80	0.04	0.01	0.19	mitochondrial
+DUT_HUMAN	0.57	0.14	0.02	0.36	mitochondrial
+ECH1_HUMAN	0.69	0.00	0.07	0.29	mitochondrial
+ECH1_RAT	0.44	0.12	0.07	0.46	possibly mitochondrial
+ECHA_PIG	0.90	0.02	0.01	0.10	mitochondrial
+ECHB_BOVIN	0.70	0.03	0.01	0.29	mitochondrial
+ECHB_HUMAN	0.71	0.02	0.02	0.28	mitochondrial
+ECHB_RAT	0.49	0.42	0.02	0.29	mitochondrial
+ECHM_RAT	0.77	0.01	0.02	0.22	mitochondrial
+EFG1_YEAST	0.56	0.00	0.05	0.41	mitochondrial
+EFG2_YEAST	0.90	0.00	0.01	0.10	mitochondrial
+EFGM_RAT	0.79	0.00	0.12	0.18	mitochondrial
+EFTS_HUMAN	0.88	0.01	0.08	0.11	mitochondrial
+EFTU_SCHPO	0.47	0.01	0.00	0.52	possibly mitochondrial
+EFTU_YEAST	0.83	0.01	0.02	0.16	mitochondrial
+ES1_BRARE	0.80	0.00	0.09	0.19	mitochondrial
+ES1_HUMAN	0.71	0.02	0.07	0.27	mitochondrial
+ETFA_CAEEL	0.67	0.01	0.03	0.32	mitochondrial
+ETFA_RAT	0.91	0.00	0.07	0.08	mitochondrial
+ETFA_SCHPO	0.83	0.01	0.03	0.16	mitochondrial
+ETFD_HUMAN	0.44	0.02	0.05	0.51	possibly mitochondrial
+ETFD_YEAST	0.76	0.01	0.00	0.23	mitochondrial
+FIL1_YEAST	0.78	0.01	0.02	0.22	mitochondrial
+FMT_YEAST	0.81	0.00	0.07	0.18	mitochondrial
+FOLC_HUMAN	0.69	0.00	0.11	0.28	mitochondrial
+FOLC_MOUSE	0.62	0.01	0.03	0.36	mitochondrial
+FRDA_DROME	0.90	0.00	0.04	0.10	mitochondrial
+FRDA_HUMAN	0.85	0.02	0.02	0.14	mitochondrial
+FRDA_MOUSE	0.87	0.01	0.01	0.13	mitochondrial
+FRDA_SCHPO	0.53	0.00	0.03	0.45	mitochondrial
+FRDA_YEAST	0.88	0.00	0.03	0.12	mitochondrial
+FUMH_HUMAN	0.92	0.00	0.04	0.08	mitochondrial
+FUMH_RAT	0.84	0.01	0.02	0.15	mitochondrial
+FUMH_RHIOR	0.89	0.01	0.00	0.11	mitochondrial
+FUMH_YEAST	0.84	0.01	0.00	0.16	mitochondrial
+GABT_CAEEL	0.89	0.01	0.00	0.11	mitochondrial
+GABT_RAT	0.88	0.00	0.00	0.12	mitochondrial
+GATM_RAT	0.79	0.00	0.01	0.21	mitochondrial
+GCDH_CAEEL	0.82	0.01	0.00	0.17	mitochondrial
+GCDH_HUMAN	0.91	0.00	0.03	0.09	mitochondrial
+GCDH_MOUSE	0.88	0.00	0.02	0.11	mitochondrial
+GCSH_CHICK	0.92	0.00	0.14	0.07	mitochondrial
+GCSP_CHICK	0.76	0.00	0.02	0.23	mitochondrial
+GCSP_HUMAN	0.66	0.01	0.01	0.33	mitochondrial
+GCSP_YEAST	0.92	0.01	0.02	0.08	mitochondrial
+GCST_BOVIN	0.90	0.02	0.02	0.10	mitochondrial
+GCST_CHICK	0.82	0.00	0.02	0.18	mitochondrial
+GLNA_SQUAC	0.66	0.00	0.08	0.31	mitochondrial
+GLO4_YEAST	0.69	0.00	0.02	0.30	mitochondrial
+GLSK_RAT	0.60	0.00	0.08	0.37	mitochondrial
+GLSL_HUMAN	0.44	0.01	0.00	0.55	possibly mitochondrial
+GLYM_CANAL	0.76	0.00	0.05	0.23	mitochondrial
+GLYM_RABIT	0.59	0.00	0.09	0.37	mitochondrial
+GLYM_YEAST	0.82	0.02	0.02	0.18	mitochondrial
+GPDM_RAT	0.28	0.00	0.12	0.63	possibly mitochondrial
+GPDM_SCHPO	0.87	0.01	0.03	0.13	mitochondrial
+GRP1_RAT	0.79	0.00	0.10	0.19	mitochondrial
+GRPE_DROME	0.82	0.00	0.03	0.18	mitochondrial
+GRPE_SCHPO	0.87	0.01	0.00	0.12	mitochondrial
+GRPE_YEAST	0.71	0.01	0.01	0.28	mitochondrial
+HEM0_CHICK	0.85	0.01	0.03	0.14	mitochondrial
+HEM0_OPSTA	0.44	0.07	0.02	0.51	possibly mitochondrial
+HEM0_RAT	0.44	0.03	0.08	0.49	possibly mitochondrial
+HEM1_HUMAN	0.64	0.03	0.05	0.33	mitochondrial
+HEM1_RAT	0.66	0.05	0.04	0.31	mitochondrial
+HEM1_YEAST	0.59	0.03	0.01	0.39	mitochondrial
+HEM6_HUMAN	0.02	0.00	0.00	0.98	none
+HEMZ_CHICK	0.80	0.01	0.00	0.20	mitochondrial
+HEMZ_HUMAN	0.65	0.00	0.04	0.33	mitochondrial
+HEMZ_MOUSE	0.54	0.14	0.00	0.39	mitochondrial
+HEMZ_XENLA	0.70	0.01	0.00	0.30	mitochondrial
+HMCM_RAT	0.81	0.00	0.01	0.19	mitochondrial
+HMGL_RAT	0.66	0.00	0.04	0.33	mitochondrial
+HS60_CANAL	0.52	0.00	0.00	0.48	mitochondrial
+HS60_PARBR	0.63	0.07	0.00	0.35	mitochondrial
+HS60_YEAST	0.90	0.00	0.05	0.09	mitochondrial
+HS6L_DROME	0.73	0.00	0.08	0.25	mitochondrial
+HS71_LEIMA	0.63	0.07	0.00	0.35	mitochondrial
+HS71_TRYCR	0.89	0.00	0.06	0.11	mitochondrial
+HS77_YEAST	0.82	0.02	0.01	0.18	mitochondrial
+HS7F_CAEEL	0.80	0.01	0.00	0.20	mitochondrial
+HS7M_SCHPO	0.73	0.04	0.01	0.26	mitochondrial
+HSP7_YEAST	0.91	0.00	0.00	0.09	mitochondrial
+IATP_BOVIN	0.67	0.00	0.03	0.32	mitochondrial
+IATP_RAT	0.73	0.00	0.07	0.26	mitochondrial
+IDH1_YEAST	0.85	0.00	0.00	0.15	mitochondrial
+IDH2_YEAST	0.85	0.01	0.01	0.14	mitochondrial
+IDHA_CAEEL	0.59	0.00	0.00	0.41	mitochondrial
+IDHB_CAEEL	0.84	0.01	0.00	0.16	mitochondrial
+IDHB_HUMAN	0.86	0.00	0.03	0.13	mitochondrial
+IDHG_RAT	0.65	0.02	0.01	0.34	mitochondrial
+IDHP_ASPNG	0.66	0.18	0.02	0.27	mitochondrial
+IDHP_CANTR	0.84	0.00	0.07	0.15	mitochondrial
+IDHP_HUMAN	0.89	0.00	0.02	0.10	mitochondrial
+IDHP_YEAST	0.80	0.00	0.02	0.20	mitochondrial
+IF2M_SCHPO	0.65	0.16	0.04	0.28	mitochondrial
+IF2M_YEAST	0.88	0.00	0.03	0.12	mitochondrial
+ILV3_SCHPO	0.70	0.00	0.00	0.29	mitochondrial
+ILV3_YEAST	0.74	0.02	0.00	0.25	mitochondrial
+ILV5_NEUCR	0.83	0.00	0.04	0.16	mitochondrial
+ILV5_SCHPO	0.75	0.01	0.02	0.24	mitochondrial
+ILV5_YEAST	0.90	0.00	0.00	0.10	mitochondrial
+ILVB_SCHPO	0.68	0.02	0.01	0.31	mitochondrial
+IM44_CAEEL	0.91	0.00	0.00	0.09	mitochondrial
+IM44_MOUSE	0.76	0.00	0.05	0.22	mitochondrial
+IM44_YEAST	0.63	0.05	0.00	0.35	mitochondrial
+IVD_HUMAN	0.89	0.00	0.07	0.10	mitochondrial
+KBL_MOUSE	0.48	0.10	0.00	0.46	mitochondrial
+KCRS_CHICK	0.50	0.00	0.13	0.44	mitochondrial
+KCRS_RAT	0.59	0.08	0.02	0.37	mitochondrial
+KCRU_HUMAN	0.80	0.01	0.11	0.18	mitochondrial
+KITM_MOUSE	0.89	0.01	0.00	0.11	mitochondrial
+LIP5_YEAST	0.90	0.00	0.00	0.10	mitochondrial
+LIPA_SCHPO	0.59	0.00	0.03	0.39	mitochondrial
+LIPB_YEAST	0.59	0.00	0.00	0.40	mitochondrial
+LONM_CAEEL	0.91	0.00	0.00	0.09	mitochondrial
+LONM_SCHPO	0.91	0.00	0.05	0.09	mitochondrial
+LONM_YEAST	0.90	0.00	0.00	0.10	mitochondrial
+MA32_HUMAN	0.90	0.03	0.04	0.09	mitochondrial
+MA32_MOUSE	0.85	0.07	0.05	0.14	mitochondrial
+MA32_RAT	0.89	0.04	0.04	0.10	mitochondrial
+MA33_YEAST	0.86	0.01	0.00	0.13	mitochondrial
+MAOM_HUMAN	0.88	0.01	0.00	0.11	mitochondrial
+MBA1_YEAST	0.77	0.02	0.11	0.20	mitochondrial
+MDHM_RAT	0.89	0.01	0.01	0.11	mitochondrial
+MGM1_YEAST	0.66	0.09	0.01	0.31	mitochondrial
+MMSA_BOVIN	0.46	0.09	0.05	0.47	possibly mitochondrial
+MMSA_CAEEL	0.53	0.01	0.01	0.46	mitochondrial
+MMSA_HUMAN	0.61	0.04	0.02	0.37	mitochondrial
+MPPA_HUMAN	0.75	0.07	0.03	0.23	mitochondrial
+MPPA_NEUCR	0.85	0.00	0.02	0.14	mitochondrial
+MPPA_RAT	0.83	0.07	0.03	0.16	mitochondrial
+MPPA_YEAST	0.62	0.00	0.00	0.38	mitochondrial
+MPPB_RAT	0.77	0.02	0.08	0.21	mitochondrial
+MPPB_YEAST	0.76	0.01	0.00	0.24	mitochondrial
+MRS2_YEAST	0.74	0.02	0.04	0.24	mitochondrial
+MS16_YEAST	0.78	0.01	0.03	0.21	mitochondrial
+MSS1_YEAST	0.65	0.02	0.02	0.34	mitochondrial
+MTDC_HUMAN	0.76	0.04	0.02	0.23	mitochondrial
+MTDC_MOUSE	0.42	0.03	0.15	0.47	possibly mitochondrial
+MUTA_CAEEL	0.80	0.08	0.00	0.18	mitochondrial
+MUTA_MOUSE	0.80	0.00	0.03	0.19	mitochondrial
+NAM1_YEAST	0.69	0.00	0.00	0.31	mitochondrial
+NDKM_COLLI	0.33	0.00	0.00	0.67	possibly mitochondrial
+NDKM_MOUSE	0.58	0.01	0.11	0.37	mitochondrial
+NEUL_RABIT	0.87	0.02	0.01	0.12	mitochondrial
+NEUL_RAT	0.84	0.01	0.02	0.16	mitochondrial
+NIGM_BOVIN	0.73	0.00	0.00	0.27	mitochondrial
+NIGM_CAEEL	0.77	0.04	0.01	0.22	mitochondrial
+NIGM_HUMAN	0.84	0.01	0.03	0.15	mitochondrial
+NISM_HUMAN	0.64	0.01	0.09	0.33	mitochondrial
+NNTM_MOUSE	0.52	0.08	0.00	0.44	mitochondrial
+NUAM_DROME	0.75	0.00	0.02	0.24	mitochondrial
+NUAM_HUMAN	0.89	0.00	0.03	0.11	mitochondrial
+NUAM_NEUCR	0.73	0.01	0.00	0.26	mitochondrial
+NUBM_ASPNG	0.75	0.22	0.01	0.19	mitochondrial
+NUBM_NEUCR	0.88	0.03	0.00	0.12	mitochondrial
+NUCG_BOVIN	0.49	0.00	0.14	0.44	mitochondrial
+NUCG_HUMAN	0.64	0.00	0.02	0.36	mitochondrial
+NUCG_MOUSE	0.58	0.00	0.11	0.37	mitochondrial
+NUCM_NEUCR	0.78	0.00	0.02	0.22	mitochondrial
+NUDM_BOVIN	0.84	0.00	0.01	0.16	mitochondrial
+NUDM_DROME	0.78	0.01	0.04	0.21	mitochondrial
+NUEM_HUMAN	0.88	0.06	0.04	0.11	mitochondrial
+NUEM_NEUCR	0.78	0.00	0.01	0.22	mitochondrial
+NUFM_NEUCR	0.83	0.02	0.04	0.16	mitochondrial
+NUGM_BOVIN	0.79	0.27	0.00	0.15	mitochondrial
+NUGM_CANMA	0.90	0.00	0.01	0.10	mitochondrial
+NUGM_NEUCR	0.82	0.00	0.00	0.18	mitochondrial
+NUHM_NEUCR	0.85	0.07	0.01	0.14	mitochondrial
+NUHM_SCHPO	0.54	0.01	0.08	0.42	mitochondrial
+NUMM_BOVIN	0.73	0.01	0.03	0.26	mitochondrial
+NUMM_CAEEL	0.48	0.02	0.01	0.51	possibly mitochondrial
+NUMM_HUMAN	0.58	0.02	0.00	0.41	mitochondrial
+NUMM_RAT	0.91	0.00	0.10	0.08	mitochondrial
+NUOM_BOVIN	0.81	0.12	0.05	0.16	mitochondrial
+NUOM_HUMAN	0.70	0.00	0.01	0.30	mitochondrial
+NUYM_HUMAN	0.84	0.02	0.05	0.15	mitochondrial
+NUYM_NEUCR	0.67	0.03	0.00	0.32	mitochondrial
+OAT_RAT	0.72	0.08	0.00	0.26	mitochondrial
+ODB2_HUMAN	0.87	0.00	0.01	0.13	mitochondrial
+ODB2_MOUSE	0.87	0.01	0.00	0.13	mitochondrial
+ODBA_HUMAN	0.88	0.00	0.02	0.12	mitochondrial
+ODBA_MOUSE	0.75	0.00	0.05	0.24	mitochondrial
+ODO1_HUMAN	0.84	0.00	0.01	0.16	mitochondrial
+ODO2_HUMAN	0.83	0.02	0.09	0.15	mitochondrial
+ODO2_RAT	0.57	0.01	0.01	0.42	mitochondrial
+ODO2_YEAST	0.92	0.01	0.01	0.08	mitochondrial
+ODP2_HUMAN	0.48	0.05	0.11	0.44	mitochondrial
+ODP2_NEUCR	0.89	0.01	0.04	0.10	mitochondrial
+ODP2_SCHPO	0.82	0.00	0.02	0.17	mitochondrial
+ODP2_YEAST	0.83	0.01	0.02	0.17	mitochondrial
+ODPA_CAEEL	0.46	0.07	0.01	0.50	possibly mitochondrial
+ODPA_KLULA	0.79	0.00	0.04	0.20	mitochondrial
+ODPA_SCHPO	0.73	0.00	0.01	0.26	mitochondrial
+ODPA_YEAST	0.85	0.00	0.05	0.14	mitochondrial
+ODPB_ASCSU	0.59	0.00	0.07	0.38	mitochondrial
+ODPB_RAT	0.63	0.00	0.06	0.35	mitochondrial
+ODPB_SCHPO	0.86	0.00	0.03	0.14	mitochondrial
+ODPT_HUMAN	0.90	0.00	0.03	0.10	mitochondrial
+ODPX_YEAST	0.54	0.06	0.00	0.43	mitochondrial
+ORN_HUMAN	0.79	0.00	0.01	0.21	mitochondrial
+ORN_YEAST	0.86	0.03	0.03	0.13	mitochondrial
+OTC_ASPNG	0.50	0.30	0.00	0.35	mitochondrial
+OTC_ASPTE	0.52	0.04	0.01	0.46	mitochondrial
+OTC_RANCA	0.69	0.01	0.00	0.31	mitochondrial
+OTC_RAT	0.86	0.00	0.01	0.14	mitochondrial
+OTC_SCHPO	0.82	0.00	0.00	0.18	mitochondrial
+OXA1_YEAST	0.92	0.00	0.01	0.08	mitochondrial
+PCCA_HUMAN	0.71	0.01	0.05	0.28	mitochondrial
+PCCB_PIG	0.81	0.00	0.03	0.18	mitochondrial
+PCCB_RAT	0.86	0.01	0.01	0.13	mitochondrial
+PDK1_HUMAN	0.83	0.00	0.04	0.16	mitochondrial
+PDK1_RAT	0.86	0.00	0.03	0.14	mitochondrial
+PDK2_RAT	0.77	0.00	0.01	0.23	mitochondrial
+PDK4_SPETR	0.76	0.01	0.06	0.22	mitochondrial
+PDK_ASCSU	0.74	0.00	0.06	0.24	mitochondrial
+PDP2_RAT	0.85	0.16	0.00	0.13	mitochondrial
+PHR_YEAST	0.72	0.00	0.01	0.28	mitochondrial
+PIF1_YEAST	0.78	0.01	0.02	0.21	mitochondrial
+PMIP_HUMAN	0.87	0.02	0.01	0.12	mitochondrial
+PMIP_RAT	0.92	0.00	0.00	0.08	mitochondrial
+PMIP_SCHCO	0.80	0.02	0.00	0.19	mitochondrial
+PMIP_YEAST	0.65	0.03	0.00	0.34	mitochondrial
+PPCM_HUMAN	0.67	0.00	0.10	0.29	mitochondrial
+PROD_DROME	0.84	0.07	0.01	0.15	mitochondrial
+PT00_YEAST	0.52	0.00	0.03	0.47	mitochondrial
+PT09_YEAST	0.63	0.00	0.00	0.37	mitochondrial
+PT11_YEAST	0.80	0.00	0.00	0.20	mitochondrial
+PT22_SACKL	0.88	0.00	0.02	0.12	mitochondrial
+PT22_YEAST	0.87	0.00	0.01	0.13	mitochondrial
+PT91_YEAST	0.23	0.00	0.03	0.75	possibly mitochondrial
+PUT1_YEAST	0.74	0.02	0.01	0.25	mitochondrial
+PUT2_HUMAN	0.89	0.01	0.05	0.10	mitochondrial
+PYC_RAT	0.89	0.00	0.01	0.11	mitochondrial
+PYRD_PLAFA	0.82	0.00	0.02	0.17	mitochondrial
+PYRD_RAT	0.49	0.00	0.15	0.43	mitochondrial
+PYRD_SCHPO	0.88	0.01	0.00	0.12	mitochondrial
+RF1M_CAEEL	0.89	0.00	0.01	0.10	mitochondrial
+RF1M_HUMAN	0.39	0.00	0.05	0.57	possibly mitochondrial
+RF1M_KLULA	0.89	0.00	0.00	0.11	mitochondrial
+RF1M_YEAST	0.61	0.00	0.09	0.35	mitochondrial
+RIM1_YEAST	0.79	0.01	0.00	0.21	mitochondrial
+RM06_SCHPO	0.84	0.01	0.00	0.16	mitochondrial
+RM06_YEAST	0.84	0.00	0.04	0.16	mitochondrial
+RM12_CRICR	0.44	0.11	0.05	0.47	possibly mitochondrial
+RM12_HUMAN	0.78	0.00	0.05	0.20	mitochondrial
+RM13_YEAST	0.59	0.00	0.02	0.40	mitochondrial
+RM16_YEAST	0.74	0.17	0.01	0.21	mitochondrial
+RM20_YEAST	0.79	0.00	0.00	0.21	mitochondrial
+RM24_YEAST	0.72	0.01	0.00	0.28	mitochondrial
+RM27_YEAST	0.26	0.01	0.00	0.74	possibly mitochondrial
+RM30_YEAST	0.80	0.03	0.01	0.20	mitochondrial
+RM31_YEAST	0.41	0.02	0.15	0.49	possibly mitochondrial
+RM41_YEAST	0.44	0.00	0.02	0.54	possibly mitochondrial
+RM49_YEAST	0.56	0.01	0.01	0.43	mitochondrial
+RPM2_YEAST	0.44	0.01	0.01	0.55	possibly mitochondrial
+RPOM_HUMAN	0.85	0.00	0.01	0.14	mitochondrial
+RPOM_NEUCR	0.59	0.10	0.00	0.37	mitochondrial
+RPOM_YEAST	0.91	0.00	0.05	0.09	mitochondrial
+RT09_KLUMA	0.86	0.01	0.02	0.13	mitochondrial
+RT09_YEAST	0.87	0.01	0.06	0.12	mitochondrial
+RT12_DROME	0.24	0.00	0.01	0.76	possibly mitochondrial
+RT13_YEAST	0.15	0.15	0.03	0.71	none
+RT28_YEAST	0.54	0.01	0.06	0.43	mitochondrial
+RT31_YEAST	0.78	0.00	0.02	0.22	mitochondrial
+RTPT_YEAST	0.54	0.00	0.00	0.45	mitochondrial
+SCB1_CAEEL	0.48	0.01	0.00	0.52	possibly mitochondrial
+SCB2_CAEEL	0.84	0.00	0.01	0.15	mitochondrial
+SCO1_HUMAN	0.61	0.00	0.14	0.33	mitochondrial
+SCO1_YEAST	0.88	0.01	0.11	0.11	mitochondrial
+SCO2_HUMAN	0.87	0.00	0.05	0.13	mitochondrial
+SCO2_YEAST	0.81	0.00	0.01	0.19	mitochondrial
+SCOT_CAEEL	0.74	0.02	0.08	0.24	mitochondrial
+SCOT_PIG	0.89	0.07	0.07	0.10	mitochondrial
+SDH3_YEAST	0.66	0.03	0.02	0.32	mitochondrial
+SODM_CANAL	0.84	0.01	0.00	0.15	mitochondrial
+SODM_DROME	0.38	0.00	0.02	0.60	possibly mitochondrial
+SODM_RAT	0.84	0.01	0.00	0.16	mitochondrial
+SODM_YEAST	0.70	0.02	0.05	0.28	mitochondrial
+SODN_CAEEL	0.33	0.00	0.11	0.60	possibly mitochondrial
+SPYA_FELCA	0.90	0.00	0.21	0.07	mitochondrial
+SPYA_RAT	0.91	0.00	0.08	0.08	mitochondrial
+SSBR_XENLA	0.76	0.00	0.01	0.24	mitochondrial
+SSBS_XENLA	0.78	0.00	0.00	0.22	mitochondrial
+SSB_DROME	0.57	0.02	0.01	0.42	mitochondrial
+SSB_RAT	0.73	0.00	0.00	0.27	mitochondrial
+STAR_PIG	0.87	0.04	0.05	0.11	mitochondrial
+STAR_RAT	0.88	0.04	0.03	0.11	mitochondrial
+SUCA_CAEEL	0.58	0.01	0.03	0.40	mitochondrial
+SUCA_SCHPO	0.65	0.03	0.00	0.34	mitochondrial
+SUCB_YEAST	0.87	0.00	0.00	0.13	mitochondrial
+SYFM_YEAST	0.37	0.03	0.00	0.61	possibly mitochondrial
+SYH_YEAST	0.88	0.04	0.00	0.12	mitochondrial
+SYKM_YEAST	0.82	0.00	0.03	0.17	mitochondrial
+SYLM_HUMAN	0.56	0.01	0.03	0.43	mitochondrial
+SYLM_NEUCR	0.86	0.00	0.04	0.14	mitochondrial
+SYLM_SCHPO	0.49	0.00	0.05	0.48	mitochondrial
+SYNM_YEAST	0.71	0.01	0.01	0.28	mitochondrial
+SYRM_YEAST	0.66	0.04	0.00	0.33	mitochondrial
+SYTM_SCHPO	0.64	0.00	0.05	0.34	mitochondrial
+SYTM_YEAST	0.77	0.02	0.03	0.22	mitochondrial
+SYYM_NEUCR	0.85	0.01	0.00	0.15	mitochondrial
+SYYM_PODAN	0.53	0.00	0.01	0.46	mitochondrial
+SYYM_YEAST	0.60	0.02	0.02	0.38	mitochondrial
+TDXM_HUMAN	0.87	0.01	0.02	0.12	mitochondrial
+TDXM_MOUSE	0.85	0.22	0.01	0.11	mitochondrial
+THI2_RAT	0.92	0.00	0.09	0.07	mitochondrial
+THIL_HUMAN	0.83	0.02	0.01	0.16	mitochondrial
+TP2M_DICDI	0.25	0.01	0.04	0.71	possibly mitochondrial
+TRB2_YEAST	0.61	0.00	0.00	0.39	mitochondrial
+TRM1_YEAST	0.59	0.01	0.01	0.41	mitochondrial
+TRX3_YEAST	0.91	0.00	0.01	0.09	mitochondrial
+TXTP_RAT	0.49	0.01	0.02	0.50	possibly mitochondrial
+UCR1_EUGGR	0.48	0.01	0.00	0.52	possibly mitochondrial
+UCR1_YEAST	0.61	0.00	0.02	0.38	mitochondrial
+UCR2_EUGGR	0.79	0.00	0.01	0.21	mitochondrial
+UCR2_HUMAN	0.83	0.00	0.03	0.17	mitochondrial
+UCR2_NEUCR	0.91	0.00	0.01	0.09	mitochondrial
+UCR2_RAT	0.82	0.00	0.04	0.18	mitochondrial
+UCR2_YEAST	0.87	0.01	0.00	0.13	mitochondrial
+UCRI_HUMAN	0.56	0.08	0.02	0.40	mitochondrial
+UCRI_NEUCR	0.76	0.13	0.01	0.21	mitochondrial
+UCRI_SCHPO	0.89	0.00	0.01	0.11	mitochondrial
+UCRI_YEAST	0.52	0.01	0.00	0.48	mitochondrial
+UNG_MOUSE	0.86	0.00	0.01	0.14	mitochondrial
+YAB5_YEAST	0.68	0.00	0.01	0.32	mitochondrial
+YM07_YEAST	0.67	0.02	0.03	0.31	mitochondrial
+YMI3_CAEEL	0.83	0.03	0.01	0.16	mitochondrial
+AAT1_ARATH	0.65	0.02	0.01	0.34	mitochondrial
+ACPM_ARATH	0.86	0.00	0.04	0.13	mitochondrial
+AOX1_MANIN	0.65	0.00	0.01	0.34	mitochondrial
+AOX1_SAUGU	0.51	0.10	0.04	0.42	mitochondrial
+AOX1_SOYBN	0.83	0.01	0.08	0.15	mitochondrial
+AOX1_TOBAC	0.88	0.00	0.00	0.12	mitochondrial
+AOX2_SOYBN	0.67	0.03	0.06	0.30	mitochondrial
+AOX2_TOBAC	0.36	0.04	0.00	0.61	possibly mitochondrial
+ARGD_ALNGL	0.39	0.08	0.03	0.54	possibly mitochondrial
+ATP2_DAUCA	0.88	0.03	0.02	0.11	mitochondrial
+ATP2_NICPL	0.90	0.01	0.01	0.10	mitochondrial
+ATP2_ORYSA	0.90	0.01	0.00	0.10	mitochondrial
+ATP3_ARATH	0.84	0.01	0.09	0.14	mitochondrial
+ATP3_IPOBA	0.79	0.11	0.10	0.17	mitochondrial
+ATP4_ARATH	0.88	0.00	0.01	0.12	mitochondrial
+ATP4_IPOBA	0.90	0.00	0.01	0.10	mitochondrial
+ATP4_PEA	0.92	0.01	0.01	0.08	mitochondrial
+ATPO_ARATH	0.57	0.02	0.00	0.42	mitochondrial
+ATPO_IPOBA	0.66	0.04	0.01	0.32	mitochondrial
+AX1A_ARATH	0.58	0.00	0.03	0.41	mitochondrial
+AX1B_ARATH	0.41	0.00	0.00	0.59	possibly mitochondrial
+AX1C_ARATH	0.83	0.01	0.00	0.16	mitochondrial
+CH60_ARATH	0.76	0.06	0.00	0.22	mitochondrial
+CH60_BRANA	0.84	0.09	0.00	0.15	mitochondrial
+CH62_MAIZE	0.79	0.06	0.00	0.19	mitochondrial
+CISY_ARATH	0.90	0.00	0.00	0.10	mitochondrial
+CISY_DAUCA	0.89	0.00	0.01	0.10	mitochondrial
+CISY_SOLTU	0.90	0.00	0.01	0.10	mitochondrial
+COQ3_ARATH	0.88	0.03	0.05	0.11	mitochondrial
+CY11_SOLTU	0.48	0.00	0.01	0.51	possibly mitochondrial
+CYSM_ARATH	0.33	0.03	0.06	0.61	possibly mitochondrial
+D3HI_ARATH	0.91	0.01	0.01	0.09	mitochondrial
+DLDH_PEA	0.53	0.00	0.01	0.46	mitochondrial
+GCSH_FLAPU	0.86	0.10	0.00	0.12	mitochondrial
+GCSH_MESCR	0.52	0.19	0.05	0.37	mitochondrial
+GCSI_ARATH	0.79	0.23	0.00	0.16	mitochondrial
+GCSP_ARATH	0.81	0.00	0.01	0.19	mitochondrial
+GCSP_PEA	0.72	0.00	0.01	0.28	mitochondrial
+GCSP_SOLTU	0.78	0.00	0.02	0.22	mitochondrial
+GCST_MESCR	0.66	0.03	0.00	0.33	mitochondrial
+GCST_PEA	0.36	0.00	0.00	0.64	possibly mitochondrial
+GLYM_PEA	0.74	0.01	0.00	0.26	mitochondrial
+HS2M_ARATH	0.90	0.02	0.00	0.10	mitochondrial
+HS2M_PEA	0.74	0.02	0.05	0.24	mitochondrial
+HS2M_SOYBN	0.88	0.02	0.01	0.12	mitochondrial
+HS7M_SOLTU	0.80	0.00	0.02	0.19	mitochondrial
+LON2_ARATH	0.70	0.15	0.00	0.25	mitochondrial
+LON2_MAIZE	0.62	0.01	0.00	0.38	mitochondrial
+MAOM_AMAHP	0.87	0.02	0.00	0.12	mitochondrial
+MAOM_SOLTU	0.66	0.15	0.00	0.29	mitochondrial
+MAON_SOLTU	0.90	0.00	0.00	0.10	mitochondrial
+MDHM_BRANA	0.88	0.01	0.01	0.11	mitochondrial
+MDHM_CITLA	0.76	0.03	0.02	0.23	mitochondrial
+MDHM_EUCGU	0.68	0.01	0.03	0.30	mitochondrial
+NUIM_SOLTU	0.89	0.00	0.02	0.11	mitochondrial
+ODPA_ARATH	0.66	0.04	0.03	0.32	mitochondrial
+ODPA_SOLTU	0.63	0.09	0.00	0.34	mitochondrial
+ODPB_ARATH	0.86	0.02	0.00	0.14	mitochondrial
+ODPB_PEA	0.80	0.00	0.04	0.20	mitochondrial
+PYRC_ARATH	0.60	0.02	0.00	0.39	mitochondrial
+RPOM_ARATH	0.69	0.00	0.00	0.31	mitochondrial
+RT19_ARATH	0.27	0.03	0.02	0.70	possibly mitochondrial
+SODM_CAPAN	0.75	0.00	0.02	0.24	mitochondrial
+SODM_NICPL	0.84	0.00	0.04	0.15	mitochondrial
+SODP_MAIZE	0.91	0.00	0.11	0.08	mitochondrial
+SUCA_ARATH	0.74	0.01	0.02	0.25	mitochondrial
+SYA_ARATH	0.69	0.02	0.02	0.30	mitochondrial
+UCR2_TOBAC	0.90	0.00	0.00	0.10	mitochondrial
+UCR5_TOBAC	0.89	0.01	0.00	0.11	mitochondrial
+UCRI_SOLTU	0.88	0.00	0.00	0.12	mitochondrial
+finished reading mit.clean.classified.prop
+predicted 600 sequences out of 600
