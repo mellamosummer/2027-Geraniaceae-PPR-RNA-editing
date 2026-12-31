@@ -81,51 +81,8 @@ function presence_absence(annotations_dir, genes, introns)
     genesdf, intronsdf
 end
 
-# single column format
-function figure_genes_and_introns()
-    mt_genes, mt_introns = read_templates("mitochondrial")
-    mt_genes_pa, mt_introns_pa = presence_absence(joinpath(RESULTS_DIR, "mitochondria", "annotations"), mt_genes, mt_introns)
-    cp_genes, cp_introns = read_templates("plastid")
-    cp_genes_pa, cp_introns_pa = presence_absence(joinpath(RESULTS_DIR, "plastids", "annotations"), cp_genes, cp_introns)
-
-    mt_intron_names = [systematic_names[n] for n in mt_introns_pa.intron]
-    cp_intron_names = [systematic_names[n] for n in cp_introns_pa.intron]
-
-    with_theme(custom_theme) do
-        fig = Figure(size = (500, 1400))
-        axL = Axis(fig[1, 1], yticks = (1:nrow(mt_genes_pa), mt_genes_pa.gene), yticklabelsize = 9)
-        heatmap!(axL, Matrix(Int.(select(mt_genes_pa, species_order)))';
-            colormap = [:white, :red3],
-            colorrange = (0, 1),
-        )
-        hidexdecorations!(axL)
-        rowsize!(fig.layout, 1, Auto(1.5))
-        axTR = Axis(fig[2, 1], yticks = (1:nrow(cp_genes_pa), cp_genes_pa.gene), yticklabelsize = 9)
-        heatmap!(axTR, Matrix(Int.(select(cp_genes_pa, species_order)))';
-            colormap = [:white, :green],
-            colorrange = (0, 1),
-        )
-        hidexdecorations!(axTR)
-        rowsize!(fig.layout, 2, Auto(2.5))
-        axMR = Axis(fig[3, 1], yticks = (1:nrow(mt_introns_pa), mt_intron_names), yticklabelsize = 9)
-        heatmap!(axMR, Matrix(Int.(select(mt_introns_pa, species_order)))';
-            colormap = [:white, :red3],
-            colorrange = (0, 1),
-        )
-        hidexdecorations!(axMR)
-        rowsize!(fig.layout, 3, Auto(0.75))
-        axBR = Axis(fig[4, 1], xticks = (1:16, names(select(cp_introns_pa, species_order))), yticks = (1:nrow(cp_introns_pa), cp_intron_names), yticklabelsize = 9)
-        heatmap!(axBR, Matrix(Int.(select(cp_introns_pa, species_order)))';
-            colormap = [:white, :green],
-            colorrange = (0, 1),
-        )
-        rowsize!(fig.layout, 4, Auto(0.8))
-        save("figure_gene_and_introns.svg", fig)
-    end
-end
-
 # double column format
-function figure_genes_and_introns2()
+function figure_genes_and_introns()
     mt_genes, mt_introns = read_templates("mitochondrial")
     mt_genes_pa, mt_introns_pa = presence_absence(joinpath(RESULTS_DIR, "mitochondria", "annotations"), mt_genes, mt_introns)
     cp_genes, cp_introns = read_templates("plastid")
@@ -161,7 +118,7 @@ function figure_genes_and_introns2()
             colorrange = (0, 1),
         )
         rowsize!(fig.layout, 3, Auto(1.1))
-        save(joinpath(RESULTS_DIR, "figures", "Figure_gene_and_introns2.svg"), fig)
+        save(joinpath(RESULTS_DIR, "Figures", "Figure_gene_and_introns.svg"), fig)
     end
 end
 
@@ -212,7 +169,7 @@ function figure_cp_orthosites()
         heatmap!(ax, Matrix(select(orthositedf, species_order))';
             colormap = :bam
         )
-        save(joinpath(RESULTS_DIR, "figures", "figure_cp_orthosites.svg"), fig)
+        save(joinpath(RESULTS_DIR, "Figures", "Figure_cp_orthosites.svg"), fig)
     end
 end
 
@@ -238,6 +195,6 @@ function figure_mt_orthosites()
             draw_vline(fig, ax, 2, r.start, r.stop)
             #text!(ax, 0, 5; text = g, align = (:right, :center), fontsize = 10, font = :bold, color = :black)
         end
-        save(joinpath(RESULTS_DIR, "figures", "figure_mt_orthosites.svg"), fig)
+        save(joinpath(RESULTS_DIR, "Figures", "Figure_mt_orthosites.svg"), fig)
     end
 end

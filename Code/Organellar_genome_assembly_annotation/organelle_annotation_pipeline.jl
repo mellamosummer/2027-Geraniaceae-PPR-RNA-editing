@@ -323,7 +323,7 @@ include("Tables.jl")
 table_editing_summary()
 
 include("Figures.jl")
-figure_genes_and_introns2()
+figure_genes_and_introns()
 figure_cp_orthosites()
 figure_mt_orthosites()
 

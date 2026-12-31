@@ -58,3 +58,5 @@ The steps in the pipeline are:
 2. Search for PPR motifs using HMMER and HMMs defined in doi: 10.1111/tpj.13121
 3. Classify PPR motifs and proteins using PPRfinder (code in the PPRfinder directory)
 4. Predict PPR targeting to organelles with Predotar (https://doi.org/10.1002/pmic.200300776)
+5. Group PPR sequences across haplotypes into orthogroups
+6. 
