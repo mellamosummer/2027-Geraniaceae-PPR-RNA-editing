@@ -33,11 +33,11 @@ end
 
 # 2. Trim and merge RNAseq reads
 
-infiles = filter!(x -> occursin("fastq", x), readdir(RNASEQ_DIR))
+infiles = filter!(x -> occursin("fastq", x), readdir(RNASEQ_DIR; join = true))
 accessions = unique(first.(split.(infiles, "_")))
 
 for a in accessions
-    ins = filter(x -> startswith(x, a), infiles)
+    ins = filter(x -> startswith(x, basename(a)), infiles)
     @assert length(ins) == 2
     if ~isfile(joinpath(RNASEQ_DIR, "$a.trimmed.fq.gz"))
         run(`$(joinpath(BBMAP_DIR, "bbduk.sh")) in1=$(ins[1]) in2=$(ins[2]) out=$(joinpath(RNASEQ_DIR, "$a.trimmed.fq.gz")) ref=$(joinpath(BBMAP_DIR, "resources", "adapters.fa"))
