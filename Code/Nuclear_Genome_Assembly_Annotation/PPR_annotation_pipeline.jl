@@ -110,7 +110,6 @@ function readpreds(file::String)
     select(df, [:Seq, :Prediction])
 end
 
-organelles = Dict(1 => "mt", 2 => "cp", 3 => "other")
 og_locations = zeros(length(ogs), 3)
 pred_files = filter!(x -> endswith(x, ".pred"), readdir(joinpath(RESULTS_DIR, "predotar"); join = true))
 for pred_file in pred_files
@@ -120,8 +119,6 @@ for pred_file in pred_files
     for row in eachrow(pred_df)
         og = get(id2og, "$haplotype.$(row.Seq)", nothing)
         isnothing(og) && continue
-        haplotype_index = findfirst(==(replace(haplotype, "." => "_")), names(haplotype_ogs)[2:end])
-        isnothing(haplotype_index) && error("Haplotype $haplotype not found in haplotype_ogs")
         if occursin("mito", row.Prediction)
             og_locations[og, 1] += 1
         elseif occursin("plastid", row.Prediction)
@@ -131,7 +128,16 @@ for pred_file in pred_files
         end
     end
 end
-haplotype_ogs.location = argmax.(eachrow(og_locations))
+haplotype_ogs.location = zeros(Int, nrow(haplotype_ogs))
+for (r, row) in enumerate(eachrow(og_locations))
+    if row[1] > 0 && row[1] >= row[2]
+        haplotype_ogs[r, :location] = 1
+    elseif row[2] > row[1]
+        haplotype_ogs[r, :location] = 2
+    elseif argmax(row) == 3
+        haplotype_ogs[r, :location] = 3
+    end
+end
 
 # 8. Join information on known editing factors from Arabidopsis
 
@@ -153,14 +159,16 @@ for ef in eachrow(known_AtEFs)
     og = get(id2og, ef.translation, nothing)
     haplotype_ogs[og, :knownEF] = ef.knownEF
 end
+haplotype_ogs = leftjoin(haplotype_ogs, select(known_AtEFs, [:organelle, :knownEF]); on = :knownEF)
+haplotype_ogs.knownEF = replace.(haplotype_ogs.knownEF, "At" => "")
 
-# Tables and Figures
+# 9. Tables and Figures
 
 haplotype_order = ["A_thaliana", "G_radlkoferi", "G_flanaganii", "G_sutherlandii", "E_moschatum_hap1", "E_moschatum_hap2", "E_maritimum", "E_cicutarium_hap1", "E_cicutarium_hap2", "G_robertianum_hap1", "G_robertianum_hap2",
                     "G_molle_hap1", "G_molle_hap2", "G_dissectum_hap1", "G_dissectum_hap2", "G_rotundifolium", "G_pratense_hap1", "G_pratense_hap2", "G_maculatum_hap1", "G_maculatum_hap2", "P_citronellum_hap1", "P_citronellum_hap2"]
 haplotype_rank = Dict(k => i for (i, k) in enumerate(haplotype_order))
 
-CSV.write(joinpath(RESULTS_DIR, "Tables", "Table_PLS_orthogroups.tsv"), select!(haplotype_ogs, haplotype_order, :); delim = "\t")
+CSV.write(joinpath(RESULTS_DIR, "Tables", "Table_PLS_orthogroups.tsv"), select(haplotype_ogs, haplotype_order, :); delim = "\t")
 
 using CairoMakie
 
@@ -173,13 +181,14 @@ custom_theme = Theme(
     Axis = (
         xgridvisible = false, ygridvisible = false, leftspinevisible = false, rightspinecolor = :white, topspinecolor = :white, bottomspinecolor = :white,
         xticklabelrotation = π/2, xticklabelalign = (:right, :center), xticksvisible = false, yticksvisible = false, yticklabelalign = (:right, :center),
-        xticklabelfont = :italic,
+        xticklabelfont = :italic, xlabelfont = :bold, ylabelfont = :bold
     )
 )
 
 include("Figures.jl")
 figure_pls_summary()
-
+figure_pls_orthogroups(select(haplotype_ogs, haplotype_order, :))
+figure_known_PLS_orthogroups(select(haplotype_ogs, haplotype_order, :))
 
 
 

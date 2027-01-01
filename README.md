@@ -53,10 +53,17 @@ prefetch and fasterq-dump (from the NCBI SRA Toolkit: https://github.com/ncbi/sr
 
 HMMER (https://hmmer.org)
 
+Java (https://www.java.com)
+
+ccphylo (https://bitbucket.org/genomicepidemiology/ccphylo)
+
 The steps in the pipeline are:
 1. Translate the genome sequences in all 6 frames using orfinder.jl
 2. Search for PPR motifs using HMMER and HMMs defined in doi: 10.1111/tpj.13121
 3. Classify PPR motifs and proteins using PPRfinder (code in the PPRfinder directory)
 4. Predict PPR targeting to organelles with Predotar (https://doi.org/10.1002/pmic.200300776)
-5. Group PPR sequences across haplotypes into orthogroups
-6. 
+5. Group PPR sequences across haplotypes
+6. Assign PPRs to orthogroups
+7. Predict location of each orthogroup using 'winner-takes-all' approach based on Predotar predictions
+8. Join information on known editing factors from Arabidopsis
+9. Generate Tables and Figures
