@@ -144,7 +144,7 @@ end
 atbeadsdf = readbeads(joinpath(RESULTS_DIR, "hmmer", "A_thaliana.domtbl.beads.txt"))
 filterEFs!(atbeadsdf)
 atnames, atpprs = readpeps("A_thaliana", joinpath(RESULTS_DIR, "hmmer", "A_thaliana.domtbl.pprs.fa"), atbeadsdf.protein)
-knownEFs = CSV.File(joinpath(DATA_DIR, "nuclear_genomes", "knownEFs.tsv")) |> DataFrame
+knownEFs = CSV.File(joinpath(DATA_DIR, "known_PPRs_and_sites", "knownEFs.tsv")) |> DataFrame
 atefs = filter!(x -> x.species == "Arabidopsis thaliana", knownEFs)
 append!(atnames, String.(atefs.name))
 append!(atpprs, atefs.sequence)
@@ -152,8 +152,8 @@ D = kmer_cosine_distances(atpprs)
 write_distance_matrix(atnames, D)
 run(`ccphylo tree -i Dmatrix.phy -o $(joinpath(RESULTS_DIR, "AtEFs.nwk"))`)
 # the annotated PPR sequences corresponding to the known Arabidopsis editing factors were hand-picked from $RESULTS_DIR/AtEFs.nwk
-# and saved as lists of protein IDs in $DATA_DIR/nuclear_genomes/known_AtEFs.tsv
-known_AtEFs = CSV.File(joinpath(DATA_DIR, "nuclear_genomes", "known_AtEFs.tsv"))|> DataFrame
+# and saved as lists of protein IDs in $DATA_DIR/known_PPRs_and_sites/known_AtEFs.tsv
+known_AtEFs = CSV.File(joinpath(DATA_DIR, "known_PPRs_and_sites", "known_AtEFs.tsv"))|> DataFrame
 haplotype_ogs.knownEF = fill("", nrow(haplotype_ogs))
 for ef in eachrow(known_AtEFs)
     og = get(id2og, ef.translation, nothing)
@@ -189,6 +189,7 @@ include("Figures.jl")
 figure_table_pls_summary()
 figure_pls_orthogroups(select(haplotype_ogs, haplotype_order, :))
 figure_known_PLS_orthogroups(select(haplotype_ogs, haplotype_order, :))
+figure_known_PLS_known_sites(haplotype_ogs)
 
 
 
