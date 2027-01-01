@@ -103,6 +103,13 @@ for (og, ids) in ogs
     end
 end
 
+function readpreds(file::String)
+    println(file)
+    df = CSV.File(file; header=6, footerskip=2) |> DataFrame
+    dropmissing!(df)
+    select(df, [:Seq, :Prediction])
+end
+
 organelles = Dict(1 => "mt", 2 => "cp", 3 => "other")
 og_locations = zeros(length(ogs), 3)
 pred_files = filter!(x -> endswith(x, ".pred"), readdir(joinpath(RESULTS_DIR, "predotar"); join = true))
@@ -149,11 +156,11 @@ end
 
 # Tables and Figures
 
-haplotype_order = ["A_thaliana", "G_radlkoferi", "G_flanaganii", "G_sutherlandii", "E_moschatum", "E_maritimum", "E_cicutarium", "G_robertianum",
-                    "G_molle", "G_dissectum", "G_rotundifolium", "G_pratense", "G_maculatum", "P_citronellum"]
+haplotype_order = ["A_thaliana", "G_radlkoferi", "G_flanaganii", "G_sutherlandii", "E_moschatum_hap1", "E_moschatum_hap2", "E_maritimum", "E_cicutarium_hap1", "E_cicutarium_hap2", "G_robertianum_hap1", "G_robertianum_hap2",
+                    "G_molle_hap1", "G_molle_hap2", "G_dissectum_hap1", "G_dissectum_hap2", "G_rotundifolium", "G_pratense_hap1", "G_pratense_hap2", "G_maculatum_hap1", "G_maculatum_hap2", "P_citronellum_hap1", "P_citronellum_hap2"]
 haplotype_rank = Dict(k => i for (i, k) in enumerate(haplotype_order))
 
-CSV.write(joinpath(RESULTS_DIR, "Tables", "PLS.orthogroups.tsv"), select!(haplotype_ogs, haplotype_order, :); delim = "\t")
+CSV.write(joinpath(RESULTS_DIR, "Tables", "Table_PLS_orthogroups.tsv"), select!(haplotype_ogs, haplotype_order, :); delim = "\t")
 
 using CairoMakie
 

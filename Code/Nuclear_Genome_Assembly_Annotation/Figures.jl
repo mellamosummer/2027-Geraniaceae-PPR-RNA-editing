@@ -1,12 +1,4 @@
 
-function readpreds(file::String)
-    println(file)
-    df = CSV.File(file; header=6, footerskip=2) |> DataFrame
-    dropmissing!(df)
-    select(df, [:Seq, :Prediction])
-end
-
-
 function figure_pls_summary()
     summary = DataFrame(haplotype=String[],PPRs=Int[],P=Int[],Pmt=Int[],Pcp=Int[],PLS=Int[],PLSmt=Int[],PLScp=Int[])
     beads_files = filter!(x->endswith(x, "beads.txt"), readdir(joinpath(RESULTS_DIR, "hmmer"); join = true))
