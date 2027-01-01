@@ -1,3 +1,7 @@
+
+const  mt_color = colorant"#5E1E0E"
+const  cp_color = colorant"#2B7D46" # darkened from #3DA35D for text contrast on white
+
 const systematic_names = Dict(
     "atpF_2" => "atpFi145g2",
     "clpP1_2" => "clpPi71g2",
@@ -95,26 +99,26 @@ function figure_genes_and_introns()
         fig = Figure(size = (170mm, 200mm))
         axL = Axis(fig[1:3, 1], xticks = (1:16, names(select(cp_genes_pa, species_order))), yticks = (1:nrow(cp_genes_pa), cp_genes_pa.gene), yticklabelsize = 6pt)
         heatmap!(axL, Matrix(Int.(select(cp_genes_pa, species_order)))';
-            colormap = [:white, :green],
+            colormap = [:white, cp_color],
             colorrange = (0, 1),
         )
         axTR = Axis(fig[1, 2], yticks = (1:nrow(mt_genes_pa), mt_genes_pa.gene), yticklabelsize = 6pt)
         heatmap!(axTR, Matrix(Int.(select(mt_genes_pa, species_order)))';
-            colormap = [:white, :firebrick],
+            colormap = [:white, mt_color],
             colorrange = (0, 1),
         )
         hidexdecorations!(axTR)
         rowsize!(fig.layout, 1, Auto(1.75))
         axMR = Axis(fig[2, 2], yticks = (1:nrow(cp_introns_pa), cp_intron_names), yticklabelsize = 6pt)
         heatmap!(axMR, Matrix(Int.(select(cp_introns_pa, species_order)))';
-            colormap = [:white, :palegreen4],
+            colormap = [:white, colorant"#6BA67E"],
             colorrange = (0, 1),
         )
         hidexdecorations!(axMR)
         rowsize!(fig.layout, 2, Auto(1))
         axBR = Axis(fig[3, 2], xticks = (1:16, names(select(mt_introns_pa, species_order))), yticks = (1:nrow(mt_introns_pa), mt_intron_names), yticklabelsize = 6pt)
         heatmap!(axBR, Matrix(Int.(select(mt_introns_pa, species_order)))';
-            colormap = [:white, :coral3],
+            colormap = [:white, colorant"#7A463B"],
             colorrange = (0, 1),
         )
         rowsize!(fig.layout, 3, Auto(1.1))

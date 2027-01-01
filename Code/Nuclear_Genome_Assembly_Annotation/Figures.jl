@@ -2,7 +2,7 @@
 const  mt_color = colorant"#5E1E0E"
 const  cp_color = colorant"#2B7D46" # darkened from #3DA35D for text contrast on white
     
-function figure_pls_summary()
+function figure_table_pls_summary()
     summary = DataFrame(haplotype=String[],PPRs=Int[],P=Int[],Pmt=Int[],Pcp=Int[],PLS=Int[],PLSmt=Int[],PLScp=Int[])
     beads_files = filter!(x->endswith(x, "beads.txt"), readdir(joinpath(RESULTS_DIR, "hmmer"); join = true))
     for beads in beads_files
@@ -16,7 +16,7 @@ function figure_pls_summary()
     end
     summary = summary[[1,16,9,20,5,6,4,2,3,17,18,12,13,7,8,19,10,11,14,15,21,22], :]
 
-    println(summary)
+    CSV.write(joinpath(RESULTS_DIR, "Tables", "Table_PPR_summary.tsv"), summary; delim = "\t")
 
     tbl = (
         cat    = repeat(1:nrow(summary), inner = 2),

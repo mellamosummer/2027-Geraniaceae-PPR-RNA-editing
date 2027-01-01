@@ -186,7 +186,7 @@ custom_theme = Theme(
 )
 
 include("Figures.jl")
-figure_pls_summary()
+figure_table_pls_summary()
 figure_pls_orthogroups(select(haplotype_ogs, haplotype_order, :))
 figure_known_PLS_orthogroups(select(haplotype_ogs, haplotype_order, :))
 
