@@ -1,4 +1,4 @@
-using BioSequences, FASTX, CSV, DataFrames, Printf, NewickTree
+using BioSequences, FASTX, CSV, DataFrames, Printf, NewickTree, Statistics
 
 # location of data, incuding raw read data
 

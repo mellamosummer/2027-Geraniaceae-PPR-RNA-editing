@@ -232,8 +232,8 @@ function figure_known_PLS_known_sites(haplotype_ogs::DataFrame)
     )
     hidespines!(axTR)
     heatmap!(axTR, Matrix(select(cp_sites, species_order))';
-        colormap = [:white, cp_color],
-        colorrange = (-2, -1)
+        colormap = [:white, :silver, cp_color],
+        colorrange = (-1, 1)
     )
 
     axBR = Axis(fig[2, 2],
@@ -251,8 +251,8 @@ function figure_known_PLS_known_sites(haplotype_ogs::DataFrame)
     )
     hidespines!(axBR)
     heatmap!(axBR, Matrix(select(mt_sites, species_order))';
-        colormap = [:white, mt_color],
-        colorrange = (-2, -1)
+        colormap = [:white, :silver, mt_color],
+        colorrange = (-1, 1)
     )
 
     # Add extra column gap so the two sets of y-axis labels and the connecting line have room
