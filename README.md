@@ -27,6 +27,10 @@ bbduk, bbmerge and bbmap from the BBMap package (https://bbmap.org); the global 
 
 samtools (https://github.com/samtools)
 
+hmmsearch and nhmmer from the HMMER package (https://hmmer.org)
+
+cmsearch and cmscan from the Infernal package (https://eddylab.org/infernal/)
+
 The steps in the pipeline are:
 1. Download RNAseq reads from the SRA
 2. Trim and merge RNAseq reads using bbduk then bbmerge

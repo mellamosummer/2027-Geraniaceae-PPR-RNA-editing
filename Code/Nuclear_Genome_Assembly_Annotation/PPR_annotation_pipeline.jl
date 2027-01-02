@@ -41,7 +41,7 @@ ppr_files = filter!(x->endswith(x, "pprs.fa"), readdir(joinpath(RESULTS_DIR, "hm
 allpprnames = String[]
 allpprs = String[]
 for ppr_file in ppr_files
-    haplotype = ppr_file[1:end-15]
+    haplotype = basename(ppr_file)[1:end-15]
     println(haplotype)
     beadsdf = readbeads(joinpath(RESULTS_DIR, "hmmer", "$haplotype.domtbl.beads.txt"))
     filterEFs!(beadsdf)
